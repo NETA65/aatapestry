@@ -1,5 +1,5 @@
 {
-  "_readme": "The Program page (/program/ and /es/program/), src/pages/program.njk. en and es must have the same keys. All plain text. Write dates, times, Zoom numbers and the email only as tokens ({date}, {time}, {dateEs}, {timeEs}…). The page's facts come from elsewhere: the sessions from schedule.json (listed once status is 'published' and sessions is not empty; until then the page shows the announced start, 'coming soon' and the end), the times in every zone from when.js (the zones, their names in both languages, and the local day shown under the hours where it is not the event's, as in Sydney), the Add to calendar links from calendar.js. timeline.kinds labels schedule.json's session kinds; zones.youTag shows on the visitor's own zone (app.js); zones.endsNextDay shows where the hours run past midnight (London, India, UTC).",
+  "_readme": "The Program page (/program/ and /es/program/), src/pages/program.njk. en and es must have the same keys. All plain text. Write dates, times, Zoom numbers and the email only as tokens ({date}, {time}, {dateEs}, {timeEs}…). The page's facts come from elsewhere: the sessions from schedule.json (listed once status is 'published' and sessions is not empty; until then the page shows the announced start, 'coming soon' and the end), the times in every zone from when.js (the zones, their names in both languages, and the local day shown under the hours where it is not the event's, as in Sydney), the Add to calendar links from calendar.js. timeline.kinds labels schedule.json's session kinds (a tag is shown for talk, session, reflection, interactive and ensemble); timeline.topicsLabel heads a session's numbered topics; zones.youTag shows on the visitor's own zone (app.js); zones.endsNextDay shows where the hours run past midnight (London, India, UTC).",
   "en": {
     "meta": {
       "title": "Program",
@@ -21,11 +21,16 @@
       "ends": "Workshop ends",
       "to": "to",
       "allLegacies": "All three legacies",
+      "topicsLabel": "Topics",
       "kinds": {
         "opening": "Opening",
         "talk": "Presentation",
         "session": "Session",
+        "reflection": "Reflection",
+        "interactive": "Interactive",
+        "ensemble": "Ensemble",
         "break": "Break",
+        "lunch": "Lunch",
         "closing": "Closing"
       }
     },
@@ -66,11 +71,16 @@
       "ends": "Termina el taller",
       "to": "a",
       "allLegacies": "Los tres legados",
+      "topicsLabel": "Temas",
       "kinds": {
         "opening": "Apertura",
         "talk": "Presentación",
         "session": "Sesión",
+        "reflection": "Reflexión",
+        "interactive": "Interactiva",
+        "ensemble": "Panel",
         "break": "Descanso",
+        "lunch": "Almuerzo",
         "closing": "Clausura"
       }
     },

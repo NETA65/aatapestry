@@ -18,8 +18,9 @@ eleventyComputed:
     Until schedule.json has status "published" AND sessions, the timeline shows only what is announced:
     the start (ET), "presentations, sharing and questions — coming soon", the end (ET). The other zones
     are in the table beside it, not repeated in the timeline.
-    Once published it lists each session (start–end in ET, title/titleEs, summary/summaryEs, kind, and
-    the legacy colour via data-legacy: recovery | unity | service | all).
+    Once published it lists each session (start–end in ET, title/titleEs, summary/summaryEs, kind, the
+    legacy tags and colour via data-legacy: recovery | unity | service | all, or a list of them, and the
+    numbered topics/topicsEs under the summary).
     In every item the time comes first in the source, as it is shown first (above the title on narrow
     screens, to its left on wide ones), so screen readers also hear "11:00 AM ET, Workshop begins".
     This page owns the times and the calendar; the Zoom details live on /join/ (one link here).
@@ -32,7 +33,10 @@ eleventyComputed:
 {% set published = schedule.status == "published" and schedule.sessions and schedule.sessions.length %}
 {# Each legacy's thread (the flyer's Steps · Traditions · Concepts) and an icon per kind of session. #}
 {% set threadKeys = { "recovery": "steps", "unity": "traditions", "service": "concepts" } %}
-{% set kindIcons = { "opening": "door-open", "talk": "presentation", "session": "messages-square", "break": "coffee", "closing": "flag" } %}
+{% set kindIcons = { "opening": "door-open", "talk": "presentation", "session": "messages-square", "reflection": "sparkles", "interactive": "heart-handshake", "ensemble": "users", "break": "coffee", "lunch": "utensils", "closing": "flag" } %}
+{# The kinds that get a tag: opening, closing, breaks and lunch already say what they are. #}
+{% set taggedKinds = ["talk", "session", "reflection", "interactive", "ensemble"] %}
+{% set legacyOrder = ["recovery", "unity", "service"] %}
 
 {% set heroDate = (when.date.longEs | capitalize) if es else when.date.long %}
 {% set hero = { eyebrow: heroDate, title: c.hero.title, lead: c.hero.lead | tokens } %}
@@ -52,16 +56,26 @@ eleventyComputed:
       <ol class="tl" role="list">
       {% if published %}
         {% for s in schedule.sessions %}
-        {% set isBreak = s.kind == "break" %}
-        {# Spanish pages fall back to the English title/summary (marked lang="en") until titleEs/summaryEs are filled in. #}
+        {% set isBreak = s.kind == "break" or s.kind == "lunch" %}
+        {# Spanish pages fall back to the English title/summary/topics (marked lang="en") until titleEs/summaryEs/topicsEs are filled in. #}
         {% set titleEn = es and not s.titleEs %}
         {% set summaryEn = es and not s.summaryEs %}
+        {% set topicsEn = es and not (s.topicsEs and s.topicsEs.length) %}
         {% set sTitle = (s.titleEs if (es and s.titleEs) else s.title) | tokens %}
         {% set sSummary = (s.summaryEs if (es and s.summaryEs) else s.summary) | tokens %}
-        {# A kind tag only where it adds something: opening, closing and breaks already say what they are. #}
-        {% set kindLabel = c.timeline.kinds[s.kind] if (s.kind == "talk" or s.kind == "session") else "" %}
-        {% if isBreak %}{% set legacyLabel = "" %}{% elif s.legacy == "all" %}{% set legacyLabel = c.timeline.allLegacies %}{% elif threadKeys[s.legacy] %}{% set legacyLabel = t.legacies[threadKeys[s.legacy] + "Short"] %}{% else %}{% set legacyLabel = "" %}{% endif %}
-        <li class="tl-item{% if isBreak %} tl-item--break{% endif %}"{% if legacyLabel %} data-legacy="{{ s.legacy }}"{% endif %}>
+        {% set sTopics = (s.topics if topicsEn else s.topicsEs) if es else s.topics %}
+        {% set kindLabel = c.timeline.kinds[s.kind] if s.kind in taggedKinds else "" %}
+        {# legacy is one key or a list of them: one tag each, in Steps · Traditions · Concepts order; "all" is one tag. #}
+        {% set legacyList = [] if (isBreak or not s.legacy) else ([s.legacy] if s.legacy is string else s.legacy) %}
+        {% set legacyTags = [] %}
+        {% if "all" in legacyList %}
+          {% set legacyTags = [{ key: "all", label: c.timeline.allLegacies }] %}
+        {% else %}
+          {% for k in legacyOrder %}{% if k in legacyList %}{% set _n = legacyTags.push({ key: k, label: t.legacies[threadKeys[k] + "Short"] }) %}{% endif %}{% endfor %}
+        {% endif %}
+        {# The knot takes the one legacy's colour (the accent for "all"); with two or more it stays plain, so it is not mistaken for "all". #}
+        {% set knotLegacy = legacyTags[0].key if legacyTags.length == 1 else "" %}
+        <li class="tl-item{% if isBreak %} tl-item--break{% endif %}"{% if knotLegacy %} data-legacy="{{ knotLegacy }}"{% endif %}>
           <span class="tl-node" aria-hidden="true">{% icon kindIcons[s.kind] or "circle", "icon" %}</span>
           <p class="tl-time">
             <time datetime="{{ when.date.iso }}T{{ s.start }}{{ when.offset }}">{{ s.start | time12(tLocale) }}</time>
@@ -69,13 +83,21 @@ eleventyComputed:
           </p>
           <div class="tl-body">
             <h3 class="tl-title"{% if titleEn %} lang="en"{% endif %}>{{ sTitle }}</h3>
-            {% if kindLabel or legacyLabel %}
+            {% if kindLabel or legacyTags.length %}
             <ul class="tl-tags" role="list">
               {% if kindLabel %}<li class="tl-tag">{{ kindLabel }}</li>{% endif %}
-              {% if legacyLabel %}<li class="tl-tag tl-tag--legacy">{{ legacyLabel }}</li>{% endif %}
+              {% for lt in legacyTags %}<li class="tl-tag tl-tag--legacy" data-legacy="{{ lt.key }}">{{ lt.label }}</li>{% endfor %}
             </ul>
             {% endif %}
             {% if sSummary %}<p class="tl-text"{% if summaryEn %} lang="en"{% endif %}>{{ sSummary }}</p>{% endif %}
+            {% if sTopics and sTopics.length %}
+            <div class="tl-topics">
+              <p class="tl-topics-label" id="topics-{{ loop.index }}">{{ c.timeline.topicsLabel }}</p>
+              <ol class="tl-topics-list" role="list" aria-labelledby="topics-{{ loop.index }}"{% if topicsEn %} lang="en"{% endif %}>
+                {% for tp in sTopics %}<li><span class="tl-topic-title">{{ tp.title | tokens }}</span>{% if tp.text %}<span class="sr-only">: </span> <span class="tl-topic-text">{{ tp.text | tokens }}</span>{% endif %}</li>{% endfor %}
+              </ol>
+            </div>
+            {% endif %}
           </div>
         </li>
         {% endfor %}

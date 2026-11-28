@@ -116,6 +116,15 @@
   .tl-tag--legacy { background: var(--legacy-soft); color: var(--legacy-text); }
   .tl-tag--legacy::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--legacy); }
 
+  /* A session's numbered topics (schedule.json → topics): title, then its one-line description. */
+  .tl-topics { margin-top: 1rem; padding-top: 0.875rem; border-top: 1px solid var(--line); }
+  .tl-topics-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .tl-topics-list { margin-top: 0.625rem; padding-left: 1.75rem; list-style: decimal; display: grid; gap: 0.625rem; font-size: 0.9375rem; line-height: 1.45; }
+  .tl-topics-list > li { padding-left: 0.25rem; }
+  .tl-topics-list > li::marker { font-weight: 700; color: var(--legacy-text, var(--muted)); font-variant-numeric: tabular-nums; }
+  .tl-topic-title { display: block; font-weight: 600; color: var(--fg); }
+  .tl-topic-text { display: block; margin-top: 0.125rem; color: var(--muted); }
+
   /* A break: quieter, on a plain knot. */
   .tl-item--break .tl-node { width: var(--node); background: var(--bg-alt); }
   .tl-item--break .tl-title { font-family: var(--font-sans); font-size: 1.0625rem; font-weight: 600; color: var(--muted); }

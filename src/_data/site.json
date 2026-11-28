@@ -153,6 +153,13 @@
     "_readme": "News for the updates feed (/feed.xml, in English; built in eleventy.config.js and linked from every page's footer). Feed readers show each new item to their subscribers, so add one only for real news (the full program is posted, the Zoom details change…), newest FIRST. Each item: id (permanent: never change it once published; for a new item use tag:aatapestry.org,<date>:<a-short-slug>), date (YYYY-MM-DD), title (plain text), link (the page the news is about) and body (simple Markdown). Write the email, date, times and Zoom numbers in the body only as tokens ({email}, {date}, {time}, {startsAlso}, {zoomId}, {passcode}…), and link the email as [email the planning committee](mailto:{email}). Site links such as (/join/) are made absolute in the feed.",
     "items": [
       {
+        "id": "tag:aatapestry.org,2026-11-28:the-program-is-posted",
+        "date": "2026-11-28",
+        "title": "The program is posted",
+        "link": "/program/",
+        "body": "The [program](/program/) for the day is posted: every session with its times, from the welcome to Amazing Grace, along with the ten topics for the Bear Hugs Kettle sharing. The workshop runs {time} ({startsAlso}); the program page also shows the times in your own time zone and has **Add to calendar**."
+      },
+      {
         "id": "tag:aatapestry.org,2026-10-26:a-new-look-for-the-workshop-website",
         "date": "2026-10-26",
         "title": "A new look for the workshop website",

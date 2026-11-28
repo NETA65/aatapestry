@@ -78,12 +78,21 @@ and the flyer image are written out in full, so check those by hand whenever a f
 
 ## The program: `schedule.json`
 
-- `status: "pending"` (now): *Program* shows the announced frame — the start and end times and "the
-  program will be available on this website shortly".
-- When the committee sends the program, fill in `sessions` and set `status` to `"published"`. Each
-  session has `start` and `end` (`HH:MM`, Eastern), `title`, `titleEs`, `summary`, `summaryEs`,
-  `legacy` (`recovery` · `unity` · `service` · `all`, which colours the row) and `kind` (`opening` ·
-  `talk` · `session` · `break` · `closing`). Enter only what the committee has announced.
+- `status: "published"` (now): *Program* lists the committee's **condensed** schedule — session
+  titles, times, formats and topics, **never presenters' names**. Set it back to `"pending"` to show
+  only the announced frame (the start and end times and "the program will be available on this website
+  shortly").
+- Each session has `start` and `end` (`HH:MM`, Eastern), `title`, `titleEs`, `summary`, `summaryEs`
+  and `kind` (`opening` · `session` · `talk` · `reflection` · `interactive` · `ensemble` · `break` ·
+  `lunch` · `closing`: the icon, and a tag only for `session`, `talk`, `reflection`, `interactive` and
+  `ensemble`; `break` and `lunch` are quiet rows). Optional: `legacy` (`recovery` · `unity` · `service`
+  · `all`, or a list such as `["unity", "service"]`) — set it only where the committee names the Steps,
+  Traditions or Concepts a session covers; it adds the Steps / Traditions / Concepts tags, and one
+  legacy (or `all`) also colours the row's knot (two or more leave it plain, so it is not mistaken for
+  `all`); it is ignored on `break` and `lunch` rows. Optional: `topics` and `topicsEs`, the same length,
+  each item `{ "title": …, "text": … }`, shown as a numbered list under the summary (the Bear Hugs Kettle
+  topics). Enter only what the committee has announced.
+- Posting or changing the program is news: add an item to `site.json → updates` (see below).
 
 ## Calendar entries
 

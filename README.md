@@ -31,7 +31,7 @@ Each piece of information lives on exactly one page; the others link to it.
 | English | Spanish | What it holds |
 | --- | --- | --- |
 | `/` | `/es/` | The flyer as a web page: logo, title, date, time bar (ET, then PT · MT · CT and the visitor's own time), *Join on Zoom*, *Add to calendar*, countdown; the three essentials (Zoom, interpretation, cost); what the day is; the flyer to share |
-| `/program/` | `/es/program/` | The day's timeline (the program once the committee publishes it), the time in every US zone, Puerto Rico, Mexico City, London, India, Sydney and UTC, *Add to calendar* |
+| `/program/` | `/es/program/` | The day's program (the committee's condensed schedule: sessions, times, formats and the Bear Hugs Kettle topics; no presenters' names), the time in every US zone, Puerto Rico, Mexico City, London, India, Sydney and UTC, *Add to calendar* |
 | `/join/` | `/es/join/` | Zoom link, meeting ID and passcode with copy buttons, QR code, step-by-step joining, Spanish/ASL interpretation and captions (`#interpretation`), Zoom etiquette and online anonymity (`#etiquette`), accessibility (`#accessibility`) |
 | `/flyer/` | `/es/flyer/` | *Flyer & poster*: the official flyer with PDF/JPG downloads, sharing and the flyer's text (`#official-flyer`, `#flyer-text`); the printer-friendly poster (light background, Letter and A4, QR codes) with print, PDF/PNG downloads and a preview (`#printable-poster`). Printed, the page is the poster alone |
 | `/faq/` | `/es/faq/` | Questions and answers, grouped, including cost and contributions (`#faq-cost`) |

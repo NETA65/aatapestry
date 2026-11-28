@@ -1,5 +1,153 @@
 {
-  "_readme": "The day's program. status: 'pending' while the program is not published (pages show only the start and end times from site.json and a note that the program will be available on this website shortly) or 'published' (pages list the sessions below; this takes effect only when sessions is not empty). Each session: start and end as \"HH:MM\" in Eastern Time (the event timezone, site.json → event.timezone, America/New_York; the day runs 11:00 to 19:00), title and titleEs, summary and summaryEs (plain text; may be \"\"), legacy: recovery | unity | service | all, kind: opening | talk | session | break | closing. Keep sessions in time order, and enter only what the committee has announced.",
-  "status": "pending",
-  "sessions": []
+  "_readme": "The day's program: the committee's condensed schedule (session titles, times, formats and topics; never presenters' names). status: 'pending' (pages show only the start and end times from site.json and a note that the program will be available on this website shortly) or 'published' (pages list the sessions below; this takes effect only when sessions is not empty). Each session: start and end as \"HH:MM\" in Eastern Time (the event timezone, site.json → event.timezone, America/New_York; the workshop runs 11:00 to 19:00, and the room may open a little earlier); title and titleEs; summary and summaryEs (plain text; may be \"\"); kind: opening | session | talk | reflection | interactive | ensemble | break | lunch | closing (the icon; a tag only for talk, session, reflection, interactive and ensemble, labelled in pagecopy/program.json → timeline.kinds; break and lunch are shown as quiet rows); legacy (optional): recovery | unity | service | all, or a list such as [\"unity\", \"service\"], set ONLY where the committee names Steps (recovery), Traditions (unity) or Concepts (service) for the session (all: all three); it adds the Steps / Traditions / Concepts tags; one legacy (or all) also colours the row's knot, while two or more leave it plain so it is not mistaken for all; ignored on break and lunch rows. topics and topicsEs (optional, the same length): a numbered list under the summary, each item { title, text }. Keep sessions in time order, and enter only what the committee has announced.",
+  "status": "published",
+  "sessions": [
+    {
+      "start": "10:45",
+      "end": "11:00",
+      "title": "Room opens",
+      "titleEs": "Se abre la sala",
+      "summary": "The virtual room opens.",
+      "summaryEs": "Se abre la sala virtual.",
+      "kind": "opening"
+    },
+    {
+      "start": "11:00",
+      "end": "11:10",
+      "title": "Welcome",
+      "titleEs": "Bienvenida",
+      "summary": "Welcome and introduction to the day.",
+      "summaryEs": "Bienvenida e introducción al día.",
+      "kind": "opening"
+    },
+    {
+      "start": "11:10",
+      "end": "11:25",
+      "title": "History of The Incredible Tapestry",
+      "titleEs": "Historia de The Incredible Tapestry",
+      "summary": "A 15-minute history of the original workshop.",
+      "summaryEs": "Un recorrido de 15 minutos por la historia del taller original.",
+      "kind": "session"
+    },
+    {
+      "start": "11:25",
+      "end": "11:35",
+      "title": "On Awakening",
+      "titleEs": "Al despertar",
+      "summary": "Morning practice and routine, with the reading “On Awakening.”",
+      "summaryEs": "La práctica y la rutina de la mañana, con la lectura “Al despertar”.",
+      "kind": "reflection"
+    },
+    {
+      "start": "11:35",
+      "end": "12:35",
+      "title": "What Is The Incredible Tapestry?",
+      "titleEs": "¿Qué es The Incredible Tapestry?",
+      "summary": "Two presentations: “Legacy Connection: Step One, Tradition One, Concept I” and “From Fear to Faith.”",
+      "summaryEs": "Dos presentaciones: “La conexión de los legados: Primer Paso, Primera Tradición, Primer Concepto” y “Del miedo a la fe”.",
+      "kind": "session",
+      "legacy": "all"
+    },
+    {
+      "start": "12:35",
+      "end": "13:00",
+      "title": "Break",
+      "titleEs": "Descanso",
+      "summary": "",
+      "summaryEs": "",
+      "kind": "break"
+    },
+    {
+      "start": "13:00",
+      "end": "14:00",
+      "title": "Our Great Responsibility",
+      "titleEs": "Nuestra gran responsabilidad",
+      "summary": "Two presentations: “What is my responsibility as an A.A. member?” and “How do I keep my triangle balanced?”",
+      "summaryEs": "Dos presentaciones: “¿Cuál es mi responsabilidad como miembro de A.A.?” y “¿Cómo mantengo mi triángulo en equilibrio?”",
+      "kind": "session",
+      "legacy": "all"
+    },
+    {
+      "start": "14:00",
+      "end": "15:00",
+      "title": "Lunch & fellowship",
+      "titleEs": "Almuerzo y compañerismo",
+      "summary": "",
+      "summaryEs": "",
+      "kind": "lunch"
+    },
+    {
+      "start": "15:00",
+      "end": "15:30",
+      "title": "Bear Hugs Kettle",
+      "titleEs": "Bear Hugs Kettle",
+      "summary": "Inventory and forgiveness: ten members share for three minutes each, with a moderator. Each one speaks on one of these topics:",
+      "summaryEs": "Inventario y perdón: diez miembros comparten tres minutos cada uno, con un moderador. Cada participante habla sobre uno de estos temas:",
+      "kind": "interactive",
+      "topics": [
+        { "title": "When the Kettle Boils Over", "text": "When resentment, fear, or anger affected my behavior." },
+        { "title": "What Am I Still Holding On To?", "text": "Recognizing the resentment or fear I continue to carry." },
+        { "title": "The Gift of Being Seen", "text": "When someone helped me recognize something about myself I couldn’t see." },
+        { "title": "Looking at My Part", "text": "What honest personal inventory revealed about my reactions and behavior." },
+        { "title": "Borrowed Hope", "text": "When another member believed change was possible before I did." },
+        { "title": "Becoming Willing to Let Go", "text": "The difference between wanting relief and becoming willing to change." },
+        { "title": "Progress, Not Perfection", "text": "Learning that spiritual growth and forgiveness are continuing practices." },
+        { "title": "The Freedom of Forgiveness", "text": "What changed when I began releasing resentment." },
+        { "title": "The Loving Hand of A.A.", "text": "How sponsorship and fellowship helped me through difficult spiritual work." },
+        { "title": "Sometimes We Are the Hug, Sometimes We Need the Hug", "text": "How receiving help prepares us to extend that same love to others." }
+      ],
+      "topicsEs": [
+        { "title": "Cuando la olla se desborda", "text": "Cuando el resentimiento, el miedo o la ira afectaron mi conducta." },
+        { "title": "¿A qué me sigo aferrando?", "text": "Reconocer el resentimiento o el miedo que todavía cargo." },
+        { "title": "El regalo de que me vean", "text": "Cuando alguien me ayudó a reconocer algo de mí que yo no podía ver." },
+        { "title": "Ver mi parte", "text": "Lo que un inventario personal honesto me reveló sobre mis reacciones y mi conducta." },
+        { "title": "Esperanza prestada", "text": "Cuando otro miembro creyó que el cambio era posible antes que yo." },
+        { "title": "Llegar a estar dispuestos a soltar", "text": "La diferencia entre querer alivio y llegar a estar dispuestos a cambiar." },
+        { "title": "Progreso, no perfección", "text": "Aprender que el crecimiento espiritual y el perdón son prácticas continuas." },
+        { "title": "La libertad del perdón", "text": "Lo que cambió cuando empecé a soltar el resentimiento." },
+        { "title": "La mano amorosa de A.A.", "text": "Cómo el apadrinamiento y el compañerismo me ayudaron a atravesar un trabajo espiritual difícil." },
+        { "title": "A veces somos el abrazo, a veces necesitamos el abrazo", "text": "Cómo recibir ayuda nos prepara para brindar ese mismo amor a los demás." }
+      ]
+    },
+    {
+      "start": "15:30",
+      "end": "16:30",
+      "title": "From Darkness to Light",
+      "titleEs": "De la oscuridad a la luz",
+      "summary": "Three members share for 15 minutes each.",
+      "summaryEs": "Tres miembros comparten 15 minutos cada uno.",
+      "kind": "ensemble"
+    },
+    {
+      "start": "16:30",
+      "end": "16:45",
+      "title": "Break",
+      "titleEs": "Descanso",
+      "summary": "",
+      "summaryEs": "",
+      "kind": "break"
+    },
+    {
+      "start": "16:45",
+      "end": "18:00",
+      "title": "Being of Service",
+      "titleEs": "Estar al servicio",
+      "summary": "Three presentations: Tradition Two, Concept IX and Warranty Six.",
+      "summaryEs": "Tres presentaciones: la Segunda Tradición, el Noveno Concepto y la Sexta Garantía.",
+      "kind": "ensemble",
+      "legacy": [
+        "unity",
+        "service"
+      ]
+    },
+    {
+      "start": "18:00",
+      "end": "19:00",
+      "title": "Amazing Grace",
+      "titleEs": "Sublime gracia",
+      "summary": "“What Have I Learned?” One member shares, then attendees share.",
+      "summaryEs": "“¿Qué he aprendido?” Comparte un miembro y, después, comparten los asistentes.",
+      "kind": "reflection"
+    }
+  ]
 }
