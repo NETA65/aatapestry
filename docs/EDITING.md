@@ -5,16 +5,16 @@ Everything is data. You never edit HTML. Change a value in one of the files in `
 minutes. Each JSON file has a `_readme` field at the top that explains it.
 
 The workshop: **Saturday, December 12, 2026, 11:00 AM – 7:00 PM Eastern (ET)** = 8:00 AM PT ·
-9:00 AM MT · 10:00 AM CT, on Zoom, with Spanish and ASL interpretation. Free; contributions welcome;
+9:00 AM MT · 10:00 AM CT, on Zoom, with Spanish and ASL interpretation. Free; contributions (Venmo or PayPal) help pay for the interpreters;
 no pre-registration. Questions: a44p69delegate@gmail.com. The site always leads with Eastern time.
 
 ## Where things live
 
 | To change… | Edit |
 | --- | --- |
-| the date, times, Zoom details, email, interpretation, legacies | `src/_data/site.json` (the facts — see below) |
+| the date, times, Zoom details, email, interpretation, legacies, the Venmo and PayPal accounts for contributions | `src/_data/site.json` (the facts — see below) |
 | the program | `src/_data/schedule.json` |
-| words on one page | that page's file in `src/_data/pagecopy/` (`home.json`, `program.json`, `join.json`, `flyer.json` (the flyer and the poster), `faq.json`) — each has an `en` and an `es` half |
+| words on one page | that page's file in `src/_data/pagecopy/` (`home.json`, `program.json`, `join.json`, `flyer.json` (the flyer and the poster), `faq.json`, `contribute.json`) — each has an `en` and an `es` half |
 | menu labels, buttons, footer, the notice for an important update (none now), other shared words | `src/_data/i18n.json` (`en` and `es`) |
 | the questions and answers | `src/_data/faq.json` |
 | the study pages (/principles/) | `src/_data/principles.json` and `src/_data/copy.json` |
@@ -26,7 +26,7 @@ language needs no text). Spanish is natural Latin-American Spanish, *usted* form
 
 **One fact, one page.** The site was designed so each piece of information lives on one page and the
 others link to it: the Zoom details and how-to on *How to join*, the times in every zone and *Add to
-calendar* on *Program*, the flyer and the printable poster on *Flyer & poster*, cost and contributions in the *FAQ*. Please
+calendar* on *Program*, the flyer and the printable poster on *Flyer & poster*, how to contribute (Venmo, PayPal) on *How to contribute*, the other questions in the *FAQ*. Please
 keep it that way: if a page needs to mention something another page owns, write one short line and
 link to it.
 
@@ -49,6 +49,7 @@ link to it.
 | `flyer` | the official flyer's files, display size and the Zoom details it prints (see *The official flyer*) |
 | `legacies[]` | the three legacies' names, colours and blurbs (the colours also live in `src/assets/css/main.css`) |
 | `contact.email` | the questions address printed on the flyer. **Every page prints it once**, in the purple band at the top of the footer, with a copy button (the printable poster prints it too). Everywhere else it is a link labelled *Email the planning committee* / *Escribir al comité organizador* (`i18n.json → contact.linkText`); in prose write `[email the planning committee](mailto:{email})`. The build warns if a page prints it twice |
+| `contributions.venmo.username`, `contributions.paypal.email`, `contributions.paypal.link` | *How to contribute* (`/contribute/`): the Venmo username **without** the @ (the page shows `@username`; *Open Venmo* and the Venmo **QR code** go to `venmo.com/u/<username>`), the PayPal account's email (shown with a copy button, never as an email link) and, optionally, a PayPal link that only the account holder can make: their PayPal.Me link (`https://paypal.me/<name>`, chosen at paypal.me) or a PayPal Donate button's link (PayPal then charges the recipient its donation fees). When set, *Open PayPal* goes straight to it and a PayPal QR code appears too; empty, *Open PayPal* opens PayPal's Send page and people type the email in (PayPal has no link that fills in a recipient from an email address). To take a way off the page, empty `venmo.username` (or both `paypal.email` and `paypal.link`), then reword the copy that names it, in both languages: `pagecopy/contribute.json` (`meta.description`, `hero.lead`, `ways.heading`, the `anonymity` and `abroad` notes), `pagecopy/home.json → essentials.free.body`, the `cost` answer in `faq.json` and `event.cost`; the build deletes the old QR code. After a change, run `npm run build:brand` locally and commit `brand/qr/` (CI rebuilds the QR codes but does not commit them) |
 | `contact.icsOrganizer` | `false`: no ORGANIZER line in the .ics file (Outlook would treat it as a meeting request) |
 | `disclaimer`, `copyrightNotice` | kept for reference; the footer notices are in `i18n.json → en/es.footer` |
 

@@ -3,7 +3,7 @@
 The website of **The Incredible Tapestry**, a free, 1-day online A.A. workshop on **Saturday,
 December 12, 2026, 11 AM – 7 PM Eastern (8 AM PT · 9 AM MT · 10 AM CT)**, on Zoom with Spanish and
 ASL interpretation, similar to the Tapestry meetings held previously in Raynham, Massachusetts. No
-pre-registration; contributions toward the interpretation costs are welcome. Questions:
+pre-registration; contributions by Venmo or PayPal help pay for the interpreters. Questions:
 **a44p69delegate@gmail.com**. The site also hosts study pages for all **36 principles** (the Step,
 Tradition and Concept of each number, side by side).
 
@@ -34,7 +34,8 @@ Each piece of information lives on exactly one page; the others link to it.
 | `/program/` | `/es/program/` | The day's program (the committee's condensed schedule: sessions, times, formats and the Bear Hugs Kettle topics; no presenters' names), the time in every US zone, Puerto Rico, Mexico City, London, India, Sydney and UTC, *Add to calendar* |
 | `/join/` | `/es/join/` | Zoom link, meeting ID and passcode with copy buttons, QR code, step-by-step joining, Spanish/ASL interpretation and captions (`#interpretation`), Zoom etiquette and online anonymity (`#etiquette`), accessibility (`#accessibility`) |
 | `/flyer/` | `/es/flyer/` | *Flyer & poster*: the official flyer with PDF/JPG downloads, sharing and the flyer's text (`#official-flyer`, `#flyer-text`); the printer-friendly poster (light background, Letter and A4, QR codes) with print, PDF/PNG downloads and a preview (`#printable-poster`). Printed, the page is the poster alone |
-| `/faq/` | `/es/faq/` | Questions and answers, grouped, including cost and contributions (`#faq-cost`) |
+| `/faq/` | `/es/faq/` | Questions and answers, grouped, including cost (`#faq-cost`, which links to *How to contribute*) |
+| `/contribute/` | `/es/contribute/` | *How to contribute*: what contributions pay for (the Spanish and ASL interpreters), Venmo (username, copy button, *Open Venmo*, QR code) and PayPal (email, copy button, *Open PayPal*), and notes on the Seventh Tradition, anonymity and contributing from abroad. In the Menu and the footer (not the wide header bar); the home page's *Free* card and the FAQ link to it |
 | `/principles/`, `/principles/1/` … `/12/` | — | The 36 principles side by side, one page per number (English only) |
 | `/aatapestry-workshop.ics` | `/es/aatapestry-workshop.ics` | Calendar file (same UID and SEQUENCE in both languages, so re-importing either updates one entry; SEQUENCE bumps when the Zoom details change) |
 
@@ -90,7 +91,7 @@ Node 20 or newer (`.nvmrc` says 22). No global installs.
 ```
 src/_data/        site.json (the facts) · schedule.json (program) · principles.json · faq.json
                   i18n.json (shared interface strings, en + es) · pagecopy/<page>.json (each page's copy, en + es)
-                  copy.json (study pages, 404, event summary) · when.js (all date/time math) · calendar.js · nav.js · build.js
+                  copy.json (study pages, 404, event summary) · when.js (all date/time math) · calendar.js · contributions.js (the Venmo/PayPal links, from scripts/lib/contributions.mjs) · nav.js · build.js
 src/pages/        one template per page; the bilingual pages render /x/ and /es/x/ from one file
 src/_includes/    layouts/ · partials/ (head, header, footer, page hero, Zoom details, calendar menu, time bar…) · macros/
 src/assets/       css/main.css (Tailwind v4 design system) + css/pages/*.css + css/theme-light.css (the lighter background) · js/app.js (no dependencies) · img/ · fonts (copied from @fontsource)

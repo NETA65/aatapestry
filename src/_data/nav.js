@@ -4,7 +4,10 @@
 // would push the site name onto two lines at 1024 px); the Menu drop-down and the footer use the full one. The study pages
 // (/principles/) and the updates feed are English only, so the Spanish menus mark those links as
 // English (lang: "en"). The calendar file is a plain link (no `download`): iOS Safari then offers to
-// add the event. `type` (optional) is the linked file's media type.
+// add the event. `type` (optional) is the linked file's media type. `bar: false` keeps an item out of the
+// wide header's one-line menu (How to contribute: one more link would push the site name onto another line
+// at 1024 px and up). From 1024 px there is no Menu drop-down, so there the page is reached from the footer,
+// the home page's Free card and the FAQ; narrower, the Menu drop-down lists it too.
 import calendar from "./calendar.js";
 
 const icsPath = (lang) => calendar.ics[lang];
@@ -17,6 +20,7 @@ const en = {
     { key: "join", href: "/join/" },
     { key: "flyer", short: "flyerShort", href: "/flyer/" },
     { key: "faq", href: "/faq/" },
+    { key: "contribute", href: "/contribute/", bar: false },
     { key: "principles", href: "/principles/" },
   ],
   resources: [
@@ -31,6 +35,7 @@ const es = {
     { key: "join", href: "/es/join/" },
     { key: "flyer", short: "flyerShort", href: "/es/flyer/" },
     { key: "faq", href: "/es/faq/" },
+    { key: "contribute", href: "/es/contribute/", bar: false },
   ],
   resources: [
     { key: "principles", href: "/principles/", lang: "en" },

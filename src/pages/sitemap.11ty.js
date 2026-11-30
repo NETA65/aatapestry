@@ -11,7 +11,7 @@ export default class {
     const pages = collections.all.filter((p) => p.url && p.url.endsWith("/") && !p.data.noindex && p.data.layout !== false && p.data.eleventyExcludeFromCollections !== "true");
     const abs = (u) => new URL(u, site.url).href;
     const lastmodFor = (p) => this.lastmod(p.inputPath);
-    const TOP = new Set(["/es/", "/program/", "/es/program/", "/join/", "/es/join/", "/flyer/", "/es/flyer/", "/faq/", "/es/faq/", "/principles/"]);
+    const TOP = new Set(["/es/", "/program/", "/es/program/", "/join/", "/es/join/", "/flyer/", "/es/flyer/", "/faq/", "/es/faq/", "/contribute/", "/es/contribute/", "/principles/"]);
     const priority = (u) => (u === "/" ? "1.0" : TOP.has(u) ? "0.9" : u.startsWith("/principles/") ? "0.7" : "0.6");
     const alt = (p) => {
       if (!p.data.translated) return "";

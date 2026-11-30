@@ -306,7 +306,7 @@ export default async function (eleventyConfig) {
   // Spanish site paths: "/join/" → "/es/join/" when such a page exists (the workshop pages are all
   // translated; the study pages, /principles/…, are English only and fall back to /es/).
   // Add a path here when you add its /es/ twin.
-  const esPages = new Set(["/", "/program/", "/join/", "/flyer/", "/faq/"]);
+  const esPages = new Set(["/", "/program/", "/join/", "/flyer/", "/faq/", "/contribute/"]);
   eleventyConfig.addFilter("langUrl", (url, lang) => {
     const clean = String(url || "/").replace(/^\/es(?=\/)/, "") || "/";
     if (lang === "es") return esPages.has(clean) ? `/es${clean === "/" ? "/" : clean}` : "/es/";

@@ -1,0 +1,107 @@
+---
+pagination:
+  data: contributeLangs
+  size: 1
+  alias: plang
+  addAllPagesToCollections: true
+contributeLangs: ["en", "es"]
+permalink: "{% if plang == 'es' %}/es{% endif %}/contribute/"
+translated: true
+bodyClass: contribute
+eleventyComputed:
+  lang: "{{ plang }}"
+  title: "{{ pagecopy.contribute[plang].hero.title }}"
+  description: "{{ pagecopy.contribute[plang].meta.description }}"
+---
+{#- How to contribute, /contribute/ and /es/contribute/: the ONE page with the ways to contribute (Venmo,
+    PayPal), what contributions pay for (the interpreters) and the Seventh Tradition note. The home page's
+    Free card, the FAQ (#faq-cost) and the calendar file link here instead of repeating it.
+    The facts (Venmo username, PayPal email, optional PayPal link) are in site.json → contributions; the links,
+    from scripts/lib/contributions.mjs (src/_data/contributions.js: k.venmo, k.paypal, null when unset);
+    the QR codes, brand/qr/qr-venmo.svg and qr-paypal.svg (scripts/build-brand.mjs, same links).
+    A QR code only helps on a computer (scan it to open the app on a phone), so, as on /join/, it is hidden on
+    small screens; it prints. The PayPal QR code (and the steps for it, c.paypal.stepsLink) appear only with the
+    account holder's own PayPal link (PayPal's Send page cannot carry the recipient). The PayPal email is a value with a copy button, never a mailto: link.
+    Copy: src/_data/pagecopy/contribute.json (c) and i18n (t). Styles: src/assets/css/pages/contribute.css.
+    The questions address is printed only in the footer band: here it is a link with the contributions subject. -#}
+{% set c = pagecopy.contribute[lang] %}
+{% set es = lang == "es" %}
+{% set k = contributions %}
+{#- In the Spanish copy, *italics* are an app's English labels (*Private*): mark them as English for screen readers. -#}
+{% set em = '<em lang="en">' if es else "<em>" %}
+{#- [..](mailto:{email}) links get the contributions subject (| mailSubject). With no address in site.json the token is
+    empty and the link would be a bare "mailto:": keep its words, drop the link (| replace(noMail, "$1")), as on /join/. -#}
+{% set noMail = r/<a href="mailto:">((?:(?!<\/a>)[\s\S])*)<\/a>/g %}
+{% set subject = t.contact.subjectContribution | tokens %}
+
+{% set hero = { eyebrow: c.hero.eyebrow, title: c.hero.title, lead: c.hero.lead | tokens, crumbLabel: c.hero.crumb } %}
+{% include "partials/page-hero.njk" %}
+
+{#- One card per way to contribute: the value to copy, the button to the app, three short steps and (from
+    tablet width, and on paper) the QR code. -#}
+{% macro wayCard(key, way, cc, legacy, icon, valueText, copyValue, qrFile, steps) %}
+<article class="card contribute-card" data-legacy="{{ legacy }}" aria-labelledby="way-{{ key }}">
+  <div class="contribute-head">
+    <span class="card-icon">{% icon icon, "icon" %}</span>
+    <h3 class="h-card" id="way-{{ key }}">{{ cc.title }}</h3>
+  </div>
+  {% if valueText %}
+  <dl class="kv">
+    <div class="kv-row">
+      <dt>{{ cc.label }}</dt>
+      <dd><span class="kv-value contribute-value">{{ valueText }}</span>
+        <button type="button" class="copy-btn" data-copy="{{ copyValue }}" data-copied="{{ t.labels.copied }}" aria-label="{{ t.labels.copy }}: {{ cc.label }}">{% icon "copy", "icon icon-sm" %}<span>{{ t.labels.copy }}</span></button></dd>
+    </div>
+  </dl>
+  {% endif %}
+  <div class="btn-row no-print">
+    <a href="{{ way.url }}" class="btn btn-primary" target="_blank" rel="noopener">{% icon "external-link", "icon" %}<span>{{ cc.open }}</span><span class="sr-only"> {{ t.a11y.openInNewTab }}</span></a>
+  </div>
+  <ol class="contribute-steps" role="list">
+    {#- One <span> per step: the li is a grid (number | text), and bare text with <strong> in it would make each
+        piece its own grid cell. -#}
+    {% for s in steps %}<li><span>{{ s | tokens | mdInline | replace("<em>", em) | safe }}</span></li>{% endfor %}
+  </ol>
+  {% if qrFile %}
+  <figure class="contribute-qr">
+    <div class="contribute-qr-code">{% inlineSvg qrFile, "contribute-qr-svg", cc.qrLabel %}</div>
+    <figcaption class="contribute-qr-caption">{% icon "scan-qr-code", "icon icon-sm" %}<span>{{ cc.qrCaption }}</span></figcaption>
+  </figure>
+  {% endif %}
+</article>
+{% endmacro %}
+
+{# ============ THE TWO WAYS: Venmo · PayPal ============ #}
+<section class="section-tight" aria-labelledby="ways">
+  <div class="container-page">
+    {#- What contributions pay for: the note the committee asked for, first thing under the hero. -#}
+    <p class="contribute-note">{% icon "languages", "icon" %}<span>{{ c.note.body | tokens | mdInline | replace("<em>", em) | safe }}</span></p>
+    <h2 class="h-section contribute-ways-title" id="ways">{{ c.ways.heading }}</h2>
+    <div class="contribute-ways">
+      {% if k.venmo %}{{ wayCard("venmo", k.venmo, c.venmo, "recovery", "smartphone", k.venmo.handle, k.venmo.handle, "brand/qr/qr-venmo.svg", c.venmo.steps) }}{% endif %}
+      {% if k.paypal %}{{ wayCard("paypal", k.paypal, c.paypal, "unity", "wallet", k.paypal.email, k.paypal.email, ("brand/qr/qr-paypal.svg" if k.paypal.link else ""), (c.paypal.stepsLink if k.paypal.link else c.paypal.steps)) }}{% endif %}
+    </div>
+  </div>
+</section>
+
+{# ============ GOOD TO KNOW: members only · anonymity · outside the U.S. · questions ============ #}
+{% set noteIcons = { "members": "users", "anonymity": "shield-check", "abroad": "globe", "questions": "mail" } %}
+<section class="section section-alt" aria-labelledby="good-to-know">
+  <div class="container-page">
+    <h2 class="h-section" id="good-to-know">{{ c.notes.heading }}</h2>
+    <ul class="contribute-notes" role="list">
+      {% for n in c.notes.items %}
+      {#- The questions note only when there is an address to write to (as the footer band). -#}
+      {% if n.key != "questions" or site.contact.email %}
+      <li class="contribute-notes-item">
+        <span class="contribute-notes-icon">{% icon noteIcons[n.key] or "info", "icon" %}</span>
+        <div class="contribute-notes-text">
+          <h3 class="contribute-notes-title">{{ n.title }}</h3>
+          <p class="contribute-notes-body">{{ n.body | tokens | mdInline | replace("<em>", em) | mailSubject(subject) | replace(noMail, "$1") | safe }}</p>
+        </div>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>

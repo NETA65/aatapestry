@@ -28,7 +28,7 @@
     "status": "scheduled",
     "announced": "2026-10-04",
     "calendarSequence": 3,
-    "cost": "Free. There will be some expenses for the Spanish and ASL interpretation, and contributions are welcome to help cover them.",
+    "cost": "Free. Contributions from A.A. members will help pay for the Spanish and ASL interpreters; to contribute by Venmo or PayPal, see https://aatapestry.org/contribute/",
     "audience": "Open to all A.A. members, anyone who thinks they might have a problem with alcohol, and trusted servants at every level. Newcomers warmly welcome.",
     "audienceEs": "Abierto a todos los miembros de A.A., a cualquier persona que piense que puede tener un problema con el alcohol y a los servidores de confianza de todos los niveles. Los recién llegados son muy bienvenidos.",
     "registration": {
@@ -117,6 +117,16 @@
     "formUrl": "",
     "icsOrganizer": false
   },
+  "contributions": {
+    "_readme": "How members can contribute, shown on How to contribute (/contribute/ and /es/contribute/); the home page's Free card, the FAQ (#faq-cost) and the calendar file link there. Contributions help pay for the Spanish and ASL interpreters, and (Seventh Tradition) come from A.A. members only. venmo.username: the Venmo username WITHOUT the @ (the page shows @username; the Open Venmo button and the Venmo QR code go to the account's profile, venmo.com/u/<username>). paypal.email: the email address of the PayPal account (shown with a copy button; never a mailto link). paypal.link: optional, a link only the account holder can make: their PayPal.Me link (https://paypal.me/<name>, chosen at paypal.me) or the link of a PayPal Donate button (paypal.com/donate/buttons; PayPal then charges the recipient its donation fees). When set, Open PayPal goes straight to it and the page shows a PayPal QR code too; empty, Open PayPal opens PayPal's Send page and people type the email in (PayPal has no link that fills in a recipient from an email address). To take a way off the page, leave venmo.username (or both paypal.email and paypal.link) empty, then reword the copy that names it, in both languages: pagecopy/contribute.json (meta.description, hero.lead, ways.heading, the anonymity and abroad notes), pagecopy/home.json essentials.free.body, the faq.json cost answer and event.cost; the build deletes the old QR code. The links are worked out in scripts/lib/contributions.mjs; the QR codes (brand/qr/qr-venmo.*, and qr-paypal.* when there is a PayPal link) are made by npm run build:brand.",
+    "venmo": {
+      "username": "Jeff-Bernknopf"
+    },
+    "paypal": {
+      "email": "wrdjock@gmail.com",
+      "link": ""
+    }
+  },
   "flyer": {
     "_readme": "The committee's official flyer (English; image-only PDF), published from brand/flyer/. To replace it, drop new files there with the same names and update width/height (of the -1000 image), pdfSize/jpgSize (the real file sizes, shown next to the download buttons) and the three zoom* fields. zoomMeetingId, zoomPasscode and zoomJoinUrl are the Zoom details the flyer image prints: when any of them differs from event.zoom, pages warn above the flyer that its Zoom details are out of date.",
     "base": "/brand/flyer/incredible-tapestry-flyer",
@@ -152,6 +162,13 @@
   "updates": {
     "_readme": "News for the updates feed (/feed.xml, in English; built in eleventy.config.js and linked from every page's footer). Feed readers show each new item to their subscribers, so add one only for real news (the full program is posted, the Zoom details change…), newest FIRST. Each item: id (permanent: never change it once published; for a new item use tag:aatapestry.org,<date>:<a-short-slug>), date (YYYY-MM-DD), title (plain text), link (the page the news is about) and body (simple Markdown). Write the email, date, times and Zoom numbers in the body only as tokens ({email}, {date}, {time}, {startsAlso}, {zoomId}, {passcode}…), and link the email as [email the planning committee](mailto:{email}). Site links such as (/join/) are made absolute in the feed.",
     "items": [
+      {
+        "id": "tag:aatapestry.org,2026-11-30:how-to-contribute",
+        "date": "2026-11-30",
+        "title": "How to contribute",
+        "link": "/contribute/",
+        "body": "Contributions to the workshop can now be made by Venmo or PayPal, and they will help pay for the Spanish and ASL interpreters. In keeping with our Seventh Tradition, we accept contributions from A.A. members only. The details are on the [How to contribute](/contribute/) page."
+      },
       {
         "id": "tag:aatapestry.org,2026-11-28:the-program-is-posted",
         "date": "2026-11-28",

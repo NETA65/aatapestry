@@ -1,0 +1,94 @@
+/* How to contribute (/contribute/ and /es/contribute/) — src/pages/contribute.njk. Imported by ../main.css. */
+@layer components {
+  /* ---------- What contributions pay for: the note under the hero ---------- */
+  .contribute-note {
+    display: flex; gap: 0.875rem; align-items: flex-start; max-width: 48rem;
+    padding: 1rem 1.25rem; border-radius: 0.875rem;
+    background: var(--c-service-soft); border: 1px solid color-mix(in srgb, var(--c-service) 40%, transparent);
+    font-size: clamp(1rem, 1.4vw, 1.0625rem); line-height: 1.55; color: var(--fg);
+  }
+  .contribute-note .icon { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.05rem; color: var(--c-service-text); }
+  .contribute-note strong { font-weight: 700; }
+  .contribute-ways-title { margin-top: clamp(2rem, 4.5vw, 2.75rem); }
+
+  /* ---------- The ways to contribute: one card each (Venmo, PayPal), side by side from 60rem ---------- */
+  .contribute-ways { display: grid; gap: clamp(1rem, 2.5vw, 1.5rem); grid-template-columns: minmax(0, 1fr); margin-top: clamp(1.25rem, 3vw, 1.75rem); }
+  @media (min-width: 60rem) { .contribute-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .contribute-card {
+    display: flex; flex-direction: column; gap: 1.125rem; min-width: 0;
+    border-top: 4px solid var(--legacy); --tint: var(--legacy-soft); --tint-fg: var(--legacy-text);
+  }
+  .contribute-head { display: flex; align-items: center; gap: 0.875rem; }
+  .contribute-head .h-card { font-size: 1.5rem; }
+  /* A username or an email address: it may break anywhere rather than push the card wider than a phone */
+  .contribute-value { overflow-wrap: anywhere; letter-spacing: 0.01em; }
+
+  /* The three steps, numbered in the card's thread colour */
+  .contribute-steps { display: grid; gap: 0.75rem; counter-reset: way-step; }
+  .contribute-steps > li {
+    display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.75rem; align-items: start;
+    color: var(--muted); line-height: 1.55; counter-increment: way-step;
+  }
+  .contribute-steps > li::before {
+    content: counter(way-step); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 999px;
+    background: var(--legacy-soft); border: 1.5px solid var(--legacy); color: var(--legacy-text);
+    font-size: 0.875rem; font-weight: 700; line-height: 1;
+  }
+  .contribute-steps strong { color: var(--fg); font-weight: 600; }
+
+  /* The QR code: only useful on a computer (scan it to open the app on a phone), so hidden on small screens,
+     as on /join/. At the foot of the card, so the two cards' buttons and steps line up. */
+  .contribute-qr { display: none; }
+  @media (min-width: 48rem) {
+    .contribute-qr {
+      display: flex; align-items: center; gap: 1.25rem;
+      margin-top: auto; padding-top: 1.125rem; border-top: 1px solid var(--line);
+    }
+  }
+  .contribute-qr-code {
+    flex: none; width: 8.5rem; padding: 0.5rem; border-radius: 0.75rem;
+    background: #fff; border: 2px solid var(--legacy);
+  }
+  /* A QR code only scans dark on light: in a dark contrast theme (forced colours) keep the tile white. */
+  @media (forced-colors: active) {
+    .contribute-qr-code { forced-color-adjust: none; background: #fff; }
+  }
+  .contribute-qr-svg { display: block; width: 100%; height: auto; }
+  .contribute-qr-caption { display: flex; gap: 0.5rem; align-items: flex-start; min-width: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); }
+  .contribute-qr-caption .icon { flex: none; margin-top: 0.15rem; color: var(--legacy-text); }
+
+  /* ---------- Good to know: four short notes, two by two from 48rem ---------- */
+  .contribute-notes { display: grid; gap: clamp(1rem, 2.5vw, 1.5rem); grid-template-columns: minmax(0, 1fr); margin-top: clamp(1.25rem, 3vw, 1.75rem); }
+  @media (min-width: 48rem) { .contribute-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .contribute-notes-item {
+    display: flex; gap: 1rem; align-items: flex-start; min-width: 0;
+    padding: clamp(1.125rem, 2.5vw, 1.5rem); border-radius: var(--radius-card);
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card);
+  }
+  .contribute-notes-icon {
+    display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .contribute-notes-text { min-width: 0; padding-top: 0.125rem; }
+  .contribute-notes-title { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--fg); }
+  .contribute-notes-body { margin-top: 0.25rem; color: var(--muted); line-height: 1.55; }
+  .contribute-notes-body strong { color: var(--fg); font-weight: 600; }
+  /* Links inside the sentences are underlined, as in .prose: not told apart by colour alone (WCAG 1.4.1) */
+  .contribute-notes-body a { text-decoration: underline; font-weight: 500; }
+  /* Phones: like the rules on /join/, a smaller icon beside the title and the text under both, across the
+     full width (.contribute-notes-text has no semantics, so display: contents lets its parts join the grid). */
+  @media (max-width: 39.99rem) {
+    .contribute-notes-item { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.5rem 0.75rem; align-items: center; }
+    .contribute-notes-icon { width: 2.25rem; height: 2.25rem; }
+    .contribute-notes-icon .icon { width: 1.125rem; height: 1.125rem; }
+    .contribute-notes-text { display: contents; }
+    .contribute-notes-body { grid-column: 1 / -1; margin-top: 0; }
+  }
+
+  /* ---------- Print: the values and the QR codes, without the buttons ---------- */
+  @media print {
+    .contribute-qr { display: flex; margin-top: 0.5rem; }
+    .contribute-note { border-color: #888; background: none; }
+    .contribute-notes-item { box-shadow: none; break-inside: avoid; }
+  }
+}

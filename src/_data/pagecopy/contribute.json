@@ -1,0 +1,143 @@
+{
+  "_readme": "How to contribute (/contribute/ and /es/contribute/). en and es must have the same keys. The Venmo username, the PayPal email and the links come from site.json → contributions (never type them here). Plain text unless marked: note.body, the steps and notes.items[].body accept simple Markdown (bold, links); in the Spanish copy, *italics* mark an English label in an app (*Private*) and are tagged lang=\"en\". Never write the PayPal email in Markdown (it would become an email link): the steps say \"the email address above\". paypal.steps are for PayPal's Send page (no PayPal link in site.json); paypal.stepsLink replace them when site.json → contributions.paypal.link is set. Link the questions address as [email the planning committee](mailto:{email}) (it gets the contributions subject line). Keep meta.description to about 160 characters.",
+  "en": {
+    "meta": {
+      "description": "How to contribute by Venmo or PayPal to The Incredible Tapestry, the free online A.A. workshop. Contributions help pay for the Spanish and ASL interpreters."
+    },
+    "hero": {
+      "eyebrow": "Seventh Tradition",
+      "title": "How to contribute",
+      "crumb": "How to contribute",
+      "lead": "The workshop is free to attend, and contributions from A.A. members are welcome. You can contribute by Venmo (in the United States only) or by PayPal."
+    },
+    "note": {
+      "body": "**Your contributions will help pay for the interpreters**, who will make the workshop available in Spanish and in American Sign Language (ASL)."
+    },
+    "ways": {
+      "heading": "Two ways to contribute"
+    },
+    "venmo": {
+      "title": "Venmo",
+      "label": "Venmo username",
+      "open": "Open Venmo",
+      "steps": [
+        "Use **Open Venmo**, or search for the username above in the Venmo app, and start a payment.",
+        "Enter the amount and write **Tapestry** in the note.",
+        "Set the payment to **Private**, then choose **Pay**."
+      ],
+      "qrLabel": "QR code that opens this Venmo account",
+      "qrCaption": "On a computer? Scan this with your phone’s camera to open Venmo on your phone."
+    },
+    "paypal": {
+      "title": "PayPal",
+      "label": "PayPal email",
+      "open": "Open PayPal",
+      "steps": [
+        "Use **Open PayPal**, or open the PayPal app, and choose **Send**.",
+        "Enter the email address above and the amount.",
+        "If you like, add a note that says **Tapestry**."
+      ],
+      "stepsLink": [
+        "Use **Open PayPal** and sign in if asked.",
+        "Enter the amount and, if you like, a note that says **Tapestry**."
+      ],
+      "qrLabel": "QR code that opens this PayPal account",
+      "qrCaption": "On a computer? Scan this with your phone’s camera to open PayPal on your phone."
+    },
+    "notes": {
+      "heading": "Good to know",
+      "items": [
+        {
+          "key": "members",
+          "title": "From A.A. members only",
+          "body": "In keeping with our Seventh Tradition, we are self-supporting through our own contributions, so we accept them from A.A. members only."
+        },
+        {
+          "key": "anonymity",
+          "title": "Protect your anonymity",
+          "body": "A Venmo payment and its note may be visible to other people unless the payment is set to **Private**, and on new accounts payments may be public by default. Before you pay, check that it is set to **Private**, and write only **Tapestry** in the note, without mentioning A.A."
+        },
+        {
+          "key": "abroad",
+          "title": "Outside the United States?",
+          "body": "Venmo works only in the United States. From most other countries, you can contribute by PayPal, which may charge a fee for international payments. PayPal does not allow personal payments from India."
+        },
+        {
+          "key": "questions",
+          "title": "Questions?",
+          "body": "If you have a question about contributions, please [email the planning committee](mailto:{email})."
+        }
+      ]
+    }
+  },
+  "es": {
+    "meta": {
+      "description": "Cómo contribuir por Venmo o PayPal a The Incredible Tapestry, el taller de A.A. gratuito en línea, para ayudar a pagar a los intérpretes de español y de ASL."
+    },
+    "hero": {
+      "eyebrow": "Séptima Tradición",
+      "title": "Cómo contribuir",
+      "crumb": "Cómo contribuir",
+      "lead": "El taller es gratuito, y se agradecen las contribuciones de los miembros de A.A. Puede contribuir por Venmo (solo en los Estados Unidos) o por PayPal."
+    },
+    "note": {
+      "body": "**Sus contribuciones ayudarán a pagar a los intérpretes**, que harán posible seguir el taller en español y en lengua de señas americana (ASL)."
+    },
+    "ways": {
+      "heading": "Dos formas de contribuir"
+    },
+    "venmo": {
+      "title": "Venmo",
+      "label": "Usuario de Venmo",
+      "open": "Abrir Venmo",
+      "steps": [
+        "Use **Abrir Venmo**, o busque el usuario de arriba en la aplicación de Venmo, e inicie un pago.",
+        "Escriba la cantidad y ponga **Tapestry** en la nota.",
+        "Marque el pago como **Privado** (*Private*) y luego elija **Pagar** (*Pay*)."
+      ],
+      "qrLabel": "Código QR que abre esta cuenta de Venmo",
+      "qrCaption": "¿Está en la computadora? Escanee este código con la cámara del teléfono para abrir Venmo en el teléfono."
+    },
+    "paypal": {
+      "title": "PayPal",
+      "label": "Correo de PayPal",
+      "open": "Abrir PayPal",
+      "steps": [
+        "Use **Abrir PayPal**, o abra la aplicación de PayPal, y elija **Enviar** (*Send*).",
+        "Escriba el correo electrónico de arriba y la cantidad.",
+        "Si lo desea, agregue una nota que diga **Tapestry**."
+      ],
+      "stepsLink": [
+        "Use **Abrir PayPal** e inicie sesión si se le pide.",
+        "Escriba la cantidad y, si lo desea, una nota que diga **Tapestry**."
+      ],
+      "qrLabel": "Código QR que abre esta cuenta de PayPal",
+      "qrCaption": "¿Está en la computadora? Escanee este código con la cámara del teléfono para abrir PayPal en el teléfono."
+    },
+    "notes": {
+      "heading": "Información útil",
+      "items": [
+        {
+          "key": "members",
+          "title": "Contribuciones solo de miembros de A.A.",
+          "body": "De acuerdo con nuestra Séptima Tradición, nos mantenemos con nuestras propias contribuciones, así que solo las aceptamos de miembros de A.A."
+        },
+        {
+          "key": "anonymity",
+          "title": "Proteja su anonimato",
+          "body": "Otras personas podrían ver un pago de Venmo y su nota, a menos que el pago esté marcado como **Privado** (*Private*), y en las cuentas nuevas los pagos pueden ser públicos de forma predeterminada. Antes de pagar, verifique que esté marcado como **Privado** y escriba solo **Tapestry** en la nota, sin mencionar A.A."
+        },
+        {
+          "key": "abroad",
+          "title": "¿Fuera de los Estados Unidos?",
+          "body": "Venmo solo funciona en los Estados Unidos. Desde la mayoría de los demás países, puede contribuir por PayPal, que podría cobrar una comisión por los pagos internacionales. PayPal no permite pagos personales desde la India."
+        },
+        {
+          "key": "questions",
+          "title": "¿Preguntas?",
+          "body": "Si tiene alguna pregunta sobre las contribuciones, [escriba al comité organizador](mailto:{email})."
+        }
+      ]
+    }
+  }
+}

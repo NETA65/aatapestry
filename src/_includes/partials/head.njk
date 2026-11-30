@@ -56,8 +56,8 @@
     The old home's FAQ answers (/#faq-cost …) keep their ids on the FAQ page. Own keys only, so #constructor
     or #toString never picks up an Object.prototype function. -#}
 <script>(function(){var h=location.hash.slice(1);if(!h)return;var M={{ ({
-  "en": { "join": "/join/", "zoom": "/join/", "accessibility": "/join/#interpretation", "program": "/program/", "schedule": "/program/", "faq": "/faq/", "questions": "/faq/", "contribute": "/faq/#faq-cost", "seventh": "/faq/#faq-cost", "flyer": "/flyer/", "share": "#share-title", "at-a-glance": "#essentials-title", "updates": "#essentials-title", "about": "#about-title", "legacies": "/principles/#legacies", "thirty-six": "/principles/", "meeting": "/principles/" },
-  "es": { "unirse": "/es/join/", "zoom": "/es/join/", "interpretacion": "/es/join/#interpretation", "programa": "/es/program/", "faq": "/es/faq/", "preguntas": "/es/faq/", "septima": "/es/faq/#faq-cost", "volante": "/es/flyer/", "compartir": "#share-title", "datos": "#essentials-title", "legados": "#about-title" }
+  "en": { "join": "/join/", "zoom": "/join/", "accessibility": "/join/#interpretation", "program": "/program/", "schedule": "/program/", "faq": "/faq/", "questions": "/faq/", "contribute": "/contribute/", "seventh": "/contribute/", "flyer": "/flyer/", "share": "#share-title", "at-a-glance": "#essentials-title", "updates": "#essentials-title", "about": "#about-title", "legacies": "/principles/#legacies", "thirty-six": "/principles/", "meeting": "/principles/" },
+  "es": { "unirse": "/es/join/", "zoom": "/es/join/", "interpretacion": "/es/join/#interpretation", "programa": "/es/program/", "faq": "/es/faq/", "preguntas": "/es/faq/", "septima": "/es/contribute/", "contribuir": "/es/contribute/", "volante": "/es/flyer/", "compartir": "#share-title", "datos": "#essentials-title", "legados": "#about-title" }
 })[lang] | dump | safe }};var m=Object.prototype.hasOwnProperty.call(M,h)?M[h]:/^faq-[a-z0-9-]+$/.test(h)?"{{ '/es/faq/#' if lang == 'es' else '/faq/#' }}"+h:"";if(m)location.replace(m.charAt(0)==="#"?location.pathname+m:m)})()</script>
 {% endif %}
 

@@ -93,7 +93,7 @@ eleventyComputed:
         <span class="card-icon">{% icon "heart-handshake", "icon" %}</span>
         <h3 class="h-card">{{ c.essentials.free.title }}</h3>
         <p class="essential-body">{{ c.essentials.free.body | tokens | mdInline | replace("<em>", em) | safe }}</p>
-        <p class="essential-more">{{ ui.arrowLink(p + "/faq/#faq-cost", c.essentials.free.link) }}</p>
+        <p class="essential-more">{{ ui.arrowLink(p + "/contribute/", c.essentials.free.link) }}</p>
       </article>
     </div>
   </div>
