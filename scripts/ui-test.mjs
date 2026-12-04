@@ -7,7 +7,7 @@
 //
 // The colour schemes: "light" and "dark" are the device's setting; "lightbg" is a device in dark mode with
 // the visitor's Lighter background option on (localStorage "aat-theme", theme-light.css), so the light
-// flyer surfaces are checked too. Every view starts with the option as its scheme says (storage is shared
+// surfaces are checked too. Every view starts with the option as its scheme says (storage is shared
 // by the pages of one browser).
 // For each page × width × colour scheme it checks:
 //   · no horizontal scrolling (the page is never wider than the screen)

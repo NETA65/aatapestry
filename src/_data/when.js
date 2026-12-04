@@ -1,6 +1,6 @@
 // Everything date/time about the workshop, worked out ONCE from site.json at build time
 // (Luxon, with the IANA timezone in site.json → correct across daylight-saving changes).
-// Used by every page, the poster, the .ics file, the JSON-LD and the social cards.
+// Used by every page, the flyer, the .ics file, the JSON-LD and the social cards.
 // House style: lead with the event's zone (Eastern, "ET"), then the flyer's second line
 // "8:00 AM PT · 9:00 AM MT · 10:00 AM CT". The exact abbreviation (EST) is for the zone table only.
 import { DateTime } from "luxon";
@@ -145,7 +145,7 @@ export default {
     leadLongEs: `${rangeEs(start, end)}, ${tzLabelEs} (${tzShort})`, // 11:00 a. m. – 7:00 p. m., hora del Este (ET)
     leadShort: `${rangeShort(start, end)}${NB}${tzShort}`, // 11 AM – 7 PM ET
     leadShortEs: `${rangeShortEs(start, end)}${NB}${tzShort}`, // 11 a. m. – 7 p. m. ET
-    startZone: `${enTime(start)}${NB}${tzShort}`, // 11:00 AM ET (the flyer's "Starting at 11am ET")
+    startZone: `${enTime(start)}${NB}${tzShort}`, // 11:00 AM ET ("Starting at 11:00 AM ET")
     startZoneEs: `${esTime(start)}${NB}${tzShort}`, // 11:00 a. m. ET
     startsAlso: joinAlso((a) => `${a.start}${NB}${a.short}`), // 8:00 AM PT · 9:00 AM MT · 10:00 AM CT
     startsAlsoEs: joinAlso((a) => `${a.startEs}${NB}${a.short}`), // 8:00 a. m. PT · 9:00 a. m. MT · 10:00 a. m. CT

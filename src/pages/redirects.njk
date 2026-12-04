@@ -5,16 +5,15 @@ pagination:
   alias: r
 redirects:
   - { from: "/schedule/", to: "/program/" }
-  - { from: "/accessibility/", to: "/join/#interpretation", hashes: { "espanol": "/es/join/#interpretation", "etiquette": "/join/#etiquette", "other": "/join/#accessibility" } }
+  - { from: "/accessibility/", to: "/join/#accessibility", hashes: { "espanol": "/es/join/", "etiquette": "/join/#etiquette" } }
   - { from: "/meeting/", to: "/principles/" }
-  - { from: "/poster/", to: "/flyer/#printable-poster" }
-  - { from: "/es/poster/", to: "/es/flyer/#printable-poster", lang: "es" }
+  - { from: "/poster/", to: "/flyer/" }
+  - { from: "/es/poster/", to: "/es/flyer/", lang: "es" }
 permalink: "{{ r.from }}"
 layout: false
 eleventyExcludeFromCollections: true
 ---
-{#- Pages that moved in the October 2026 redesign, and the printable poster, which joined the flyer page
-    (#printable-poster) in a later round. GitHub Pages has no server-side redirects, so each
+{#- Pages that moved in the October 2026 redesign, and /poster/, which became the flyer in a later round. GitHub Pages has no server-side redirects, so each
     old address is a tiny page that forwards at once and names the new page as its canonical, so search
     engines move the old address over (no noindex, which would contradict the canonical; the stubs are
     already left out of the sitemap). Links into sections of the old one-page home (/#join, /es/#unirse …)

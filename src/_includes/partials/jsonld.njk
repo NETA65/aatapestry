@@ -3,7 +3,7 @@
     (q/a) and "/es/faq/" (qEs/aEs), with absolute links. Text through | plain (no no-break spaces or word
     joiners in search-engine data). BreadcrumbList: Home › (36 Principles | the parent page) › this page,
     like the visible breadcrumb; a page under another one names it in front matter (parentCrumb: the parent's
-    pagecopy key, e.g. join; no page needs it since the poster joined the flyer page). None on noindex pages
+    pagecopy key, e.g. join; no page needs it now). None on noindex pages
     (the 404). -#}
 {%- set ev = site.event -%}
 {%- set evUrl = site.url + ("/es/" if lang == "es" else "/") -%}
@@ -16,7 +16,7 @@
 
 {%- if schema == "event" -%}
 {%- set eventImages = [ (ogImage | absUrl), ("/brand/social/square.png" | absUrl) ] -%}
-{%- if site.flyer and site.flyer.base %}{% set _ = eventImages.push((site.flyer.base + "-1600.jpg") | absUrl) %}{% endif -%}
+{%- set _ = eventImages.push((flyer[lang] or flyer.en).jpg | absUrl) -%}
 {%- set eventNode = {
   "@type": "Event",
   "@id": site.url + "/#event",
@@ -32,9 +32,9 @@
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": evUrl, "validFrom": firstDate },
   "organizer": { "@id": site.url + "/#organization" },
-  "inLanguage": ["en", "es", "ase"],
+  "inLanguage": "en",
   "audience": { "@type": "Audience", "audienceType": ((ev.audienceEs if (lang == "es" and ev.audienceEs) else ev.audience) or "A.A. members") },
-  "keywords": "Alcoholics Anonymous, Twelve Steps, Twelve Traditions, Twelve Concepts, Three Legacies, workshop, Zoom, ASL interpretation, Spanish interpretation"
+  "keywords": "Alcoholics Anonymous, Twelve Steps, Twelve Traditions, Twelve Concepts, Three Legacies, workshop, Zoom"
 } -%}
 {%- set _ = graph.push(eventNode) -%}
 {%- endif -%}

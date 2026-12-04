@@ -15,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import when from "./src/_data/when.js";
 import { applyTokens, deepTokens, plain, TOKEN_NAMES } from "./scripts/lib/tokens.mjs";
+import { FLYER_ALIASES, FLYER_DIR } from "./scripts/lib/flyer-files.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const read = (p) => fs.readFileSync(path.join(__dirname, p), "utf8");
@@ -123,15 +124,26 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
 
   // ---------- Static files ----------
-  // Only the parts of brand/ the site links to are published: the official flyer (not generated),
-  // the favicons, the QR codes, the social cards and the printable posters. The logos, the
-  // alternate mark and the SVG masters stay in the repository for print and later reuse.
-  for (const dir of ["flyer", "favicon", "qr", "social", "poster"]) eleventyConfig.addPassthroughCopy({ [`brand/${dir}`]: `brand/${dir}` });
+  // Only the parts of brand/ the site links to are published: the flyer's files (made by scripts/pdf.mjs),
+  // the favicons, the QR codes and the social cards. The logos, the alternate mark and the SVG masters stay
+  // in the repository for print and later reuse.
+  for (const dir of ["flyer", "favicon", "qr", "social"]) eleventyConfig.addPassthroughCopy({ [`brand/${dir}`]: `brand/${dir}` });
+  // The flyer also answers at the addresses handed out before (scripts/lib/flyer-files.mjs). Copied after the
+  // build (a passthrough copy can send each file to one place only); pdf.mjs refreshes these copies too.
+  eleventyConfig.on("eleventy.after", ({ directories }) => {
+    for (const [name, old] of FLYER_ALIASES) {
+      const from = path.join(__dirname, FLYER_DIR, name);
+      if (!fs.existsSync(from)) continue;
+      const to = path.resolve(directories.output, old);
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      fs.copyFileSync(from, to);
+    }
+  });
   eleventyConfig.addPassthroughCopy("src/assets/img");
   eleventyConfig.addPassthroughCopy("src/assets/js");
   for (const f of ["CNAME", ".nojekyll", "favicon.ico", "humans.txt"]) eleventyConfig.addPassthroughCopy(`src/${f}`);
   // Self-hosted fonts (SIL Open Font License) from @fontsource: Inter (text), Fraunces (headings), and
-  // the flyer's title lettering, Playfair Display Black ("THE INCREDIBLE") and Great Vibes ("Tapestry").
+  // the title lettering, Playfair Display Black ("THE INCREDIBLE") and Great Vibes ("Tapestry").
   // Great Vibes draws one word, so the site ships it subset to the letters of "Tapestry" when
   // src/assets/fonts/great-vibes-tapestry.woff2 exists (about 5 KB instead of 43 KB; made with fontTools:
   // pyftsubset node_modules/@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2
@@ -209,7 +221,7 @@ export default async function (eleventyConfig) {
     if (hits.length) console.warn(`[tokens] literal tokens in the output (fix the template or the data):\n  - ${hits.join("\n  - ")}`);
   });
   // After the build: the questions address is PRINTED once per page, in the questions band at the top of
-  // the footer (and on the printable poster, /flyer/); everywhere else it is a labelled link. Count it in the visible text.
+  // the footer (and on the flyer, /flyer/); everywhere else it is a labelled link. Count it in the visible text.
   eleventyConfig.on("eleventy.after", ({ results }) => {
     const email = (freshSite().contact || {}).email;
     if (!email) return;
@@ -221,8 +233,7 @@ export default async function (eleventyConfig) {
         .replace(/<(script|style|template)[\s>][\s\S]*?<\/\1>/gi, " ")
         .replace(/<[^>]*>/g, " ");
       const n = text.split(email).length - 1;
-      // The flyer & poster page holds the printable poster, which prints the address itself (it is what
-      // that page prints on paper), besides the footer band.
+      // The flyer page holds the flyer, which prints the address itself, besides the footer band.
       const allowed = /\/flyer\/$/.test(String(r.url || "")) ? 2 : 1;
       if (n > allowed) twice.push(`${r.url || r.outputPath}: ${n} times`);
     }
@@ -256,8 +267,6 @@ export default async function (eleventyConfig) {
     if (!email || !subject) return s;
     return s.split(`href="mailto:${email}"`).join(`href="mailto:${email}?subject=${encodeURIComponent(String(subject))}"`);
   });
-  // First item of a list whose `key` (or another field) equals value: site.event.interpretation | byKey("es")
-  eleventyConfig.addFilter("byKey", (arr, value, field = "key") => (Array.isArray(arr) ? arr.find((x) => x && x[field] === value) : null) || null);
   eleventyConfig.addFilter("merge", (a, b) => ({ ...(a || {}), ...(b || {}) }));
   eleventyConfig.addFilter("roman", (n) => ROMAN[Number(n)] || String(n));
   eleventyConfig.addFilter("digits", (s) => String(s ?? "").replace(/\D/g, ""));

@@ -15,14 +15,14 @@
         "body": "On the day, use **Join on Zoom**, or open Zoom and type in the meeting ID and passcode.",
         "link": "Step-by-step instructions"
       },
-      "interpretation": {
-        "title": "Spanish & ASL interpretation",
-        "body": "Choose Spanish audio or ASL from Zoom’s **Interpretation** (globe) button, on a computer or a phone.",
-        "link": "How to use interpretation"
+      "program": {
+        "title": "Program",
+        "body": "Every session and its time, the hours in your own time zone, and a reminder for your calendar.",
+        "link": "Sessions and times"
       },
       "free": {
         "title": "Free to attend",
-        "body": "Contributions from A.A. members will help pay for the Spanish and ASL interpreters. You can contribute by Venmo or PayPal.",
+        "body": "Contributions from A.A. members are welcome. You can contribute by Venmo or PayPal.",
         "link": "How to contribute"
       }
     },
@@ -43,10 +43,10 @@
     },
     "flyer": {
       "heading": "Spread the word",
-      "body": "An announcement still travels best the A.A. way: one alcoholic talking to another. Share this page with a friend in the program, or print the official flyer for your group.",
+      "body": "An announcement still travels best the A.A. way: one alcoholic talking to another. Share this page with a friend in the program, or print the flyer for your group.",
       "download": "Download the flyer (PDF)",
       "more": "More printing and sharing options",
-      "alt": "The official flyer for The Incredible Tapestry (opens the flyer page)"
+      "alt": "The flyer for The Incredible Tapestry (opens the flyer page)"
     }
   },
   "es": {
@@ -64,14 +64,14 @@
         "body": "El día del taller, use **Unirse por Zoom**, o abra Zoom y escriba el ID de reunión y el código de acceso.",
         "link": "Instrucciones paso a paso"
       },
-      "interpretation": {
-        "title": "Interpretación en español y en ASL",
-        "body": "En Zoom, elija el audio en español o ASL con el botón **Interpretación** (*Interpretation*, el globo terráqueo), en la computadora o en el teléfono.",
-        "link": "Cómo usar la interpretación"
+      "program": {
+        "title": "Programa",
+        "body": "Cada sesión y su hora, el horario en su propia zona y un recordatorio para su calendario.",
+        "link": "Sesiones y horarios"
       },
       "free": {
         "title": "Gratuito",
-        "body": "Las contribuciones de los miembros de A.A. ayudarán a pagar a los intérpretes de español y de ASL. Puede contribuir por Venmo o PayPal.",
+        "body": "Se agradecen las contribuciones de los miembros de A.A. Puede contribuir por Venmo o PayPal.",
         "link": "Cómo contribuir"
       }
     },
@@ -92,10 +92,10 @@
     },
     "flyer": {
       "heading": "Correr la voz",
-      "body": "Un anuncio sigue difundiéndose mejor a la manera de A.A.: un alcohólico hablando con otro. Comparta esta página con un compañero de A.A. o imprima el volante oficial (en inglés) para su grupo.",
+      "body": "Un anuncio sigue difundiéndose mejor a la manera de A.A.: un alcohólico hablando con otro. Comparta esta página con un compañero de A.A. o imprima el volante para su grupo.",
       "download": "Descargar el volante (PDF)",
       "more": "Más opciones para imprimir y compartir",
-      "alt": "El volante oficial (en inglés) de The Incredible Tapestry (abre la página del volante)"
+      "alt": "El volante de The Incredible Tapestry (abre la página del volante)"
     }
   }
 }

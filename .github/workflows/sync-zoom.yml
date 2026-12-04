@@ -1,9 +1,8 @@
 # =====================================================================
 #  Sync Zoom (optional) — every day, ask Zoom for the current join link and
 #  passcode of the meeting ID in site.json. If anything changed, commit it
-#  and redeploy, so the site, QR codes, poster and calendar file follow
-#  the Zoom meeting automatically. (The official flyer is a fixed image and
-#  does not; the flyer pages then flag its printed Zoom details as stale.)
+#  and redeploy, so the site, QR codes, flyer and calendar file follow
+#  the Zoom meeting automatically.
 #
 #  Does nothing unless three repository secrets exist (Settings → Secrets
 #  and variables → Actions): ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID,

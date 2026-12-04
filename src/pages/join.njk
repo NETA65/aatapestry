@@ -15,11 +15,11 @@ eleventyComputed:
   description: "{{ pagecopy.join[plang].meta.description }}"
 ---
 {#- How to join, /join/ and /es/join/: the ONE page with everything about getting into the room —
-    the Zoom details (link, meeting ID, passcode, QR), the joining steps, Spanish/ASL interpretation and
-    captions (#interpretation), Zoom etiquette and online anonymity (#etiquette) and website accessibility
+    the Zoom details (link, meeting ID, passcode, QR), the joining steps,
+    captions (#captions), Zoom etiquette and online anonymity (#etiquette) and website accessibility
     (#accessibility). Other pages link here instead of repeating it. Copy: src/_data/pagecopy/join.json (c)
     and i18n (t); the Zoom numbers from site.json, the date and time from when.js. Styles: css/pages/join.css.
-    On /es/join/, #interpretacion and #etiqueta are kept as aliases for links to the old Spanish page.
+    On /es/join/, #etiqueta is kept as an alias for links to the old Spanish page.
     The questions address is printed only in the footer band: here it is a link, [..](mailto:{email}) in the copy. -#}
 {% import "macros/ui.njk" as ui %}
 {% set c = pagecopy.join[lang] %}
@@ -88,39 +88,22 @@ eleventyComputed:
   </div>
 </section>
 
-{# ============ INTERPRETATION & CAPTIONS (#interpretation) ============ #}
-{% set interpIcons = { "es": "languages", "asl": "hand", "captions": "captions" } %}
-{% set interpLegacy = { "es": "recovery", "asl": "unity", "captions": "service" } %}
-<section class="section section-alt" aria-labelledby="interpretation"{% if es %} id="interpretacion"{% endif %}>
+{# ============ CAPTIONS (#captions) ============ #}
+<section class="section section-alt" aria-labelledby="captions">
   <div class="container-page">
-    {{ ui.sectionHead(c.interpretation.heading, c.interpretation.lead, "", "interpretation") }}
-    <div class="join-interp">
-      {% for card in c.interpretation.cards %}
-      {% set i = site.event.interpretation | byKey(card.key) %}
-      {% if i or card.key == "captions" %}
-      <article class="card join-interp-card" data-legacy="{{ interpLegacy[card.key] or 'recovery' }}">
-        <div class="join-interp-head">
-          <span class="card-icon">{% icon interpIcons[card.key] or "info", "icon" %}</span>
-          <div class="min-w-0">
-            <h3 class="h-card">{{ card.title }}</h3>
-            {% if card.key == "es" and not es and i.labelEs %}<p class="join-interp-alt" lang="es">{{ i.labelEs }}</p>{% endif %}
-          </div>
+    {{ ui.sectionHead(c.captions.heading, c.captions.lead, "", "captions") }}
+    <div class="card join-captions" data-legacy="recovery">
+      <dl class="join-how">
+        <div class="join-how-row">
+          <dt>{% icon "monitor", "icon icon-sm" %}<span>{{ c.captions.computerLabel }}</span></dt>
+          <dd>{{ c.captions.computer | tokens | mdInline | replace("<em>", em) | replace(newTab, newTabEnd) | safe }}</dd>
         </div>
-        <p class="join-interp-summary">{{ card.summary }}</p>
-        <dl class="join-how">
-          <div class="join-how-row">
-            <dt>{% icon "monitor", "icon icon-sm" %}<span>{{ c.interpretation.computer }}</span></dt>
-            <dd>{{ card.computer | tokens | mdInline | replace("<em>", em) | replace(newTab, newTabEnd) | safe }}</dd>
-          </div>
-          <div class="join-how-row">
-            <dt>{% icon "smartphone", "icon icon-sm" %}<span>{{ c.interpretation.phone }}</span></dt>
-            <dd>{{ card.phone | tokens | mdInline | replace("<em>", em) | replace(newTab, newTabEnd) | safe }}</dd>
-          </div>
-        </dl>
-        {% if card.note %}<p class="join-interp-note">{{ card.note | tokens | mdInline | replace("<em>", em) | replace(newTab, newTabEnd) | safe }}</p>{% endif %}
-      </article>
-      {% endif %}
-      {% endfor %}
+        <div class="join-how-row">
+          <dt>{% icon "smartphone", "icon icon-sm" %}<span>{{ c.captions.phoneLabel }}</span></dt>
+          <dd>{{ c.captions.phone | tokens | mdInline | replace("<em>", em) | replace(newTab, newTabEnd) | safe }}</dd>
+        </div>
+      </dl>
+      {% if c.captions.note %}<p class="join-captions-note">{{ c.captions.note | tokens | mdInline | replace("<em>", em) | replace(newTab, newTabEnd) | safe }}</p>{% endif %}
     </div>
   </div>
 </section>

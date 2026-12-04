@@ -26,7 +26,7 @@ export default class {
         shortcuts: [
           { name: "How to join", url: "/join/", icons: [{ src: "/brand/favicon/icon-192.png", sizes: "192x192" }] },
           { name: "Program", url: "/program/" },
-          { name: "Flyer & poster", url: "/flyer/" },
+          { name: "Flyer", url: "/flyer/" },
           { name: "Questions & answers", url: "/faq/" },
         ],
       },

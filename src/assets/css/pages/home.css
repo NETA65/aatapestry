@@ -1,6 +1,6 @@
 /* Home page (/ and /es/) — src/pages/index.njk. Imported by ../main.css. */
 @layer components {
-  /* ---------- Hero: the flyer as a web page ---------- */
+  /* ---------- Hero: the workshop at a glance ---------- */
   /* Clip sideways only: the open "Add to calendar" panel must be free to hang below the hero, over the
      next section, or its last links can't be tapped. */
   .home-hero { overflow-x: clip; }
@@ -19,7 +19,7 @@
     width: clamp(6.5rem, 26vw, 9rem); height: auto; flex: none;
     filter: drop-shadow(0 10px 30px rgb(0 0 0 / 0.55));
   }
-  /* The title and (in Spanish) its translation, centred together beside the logo, as on the poster */
+  /* The title and (in Spanish) its translation, centred together beside the logo, as on the flyer */
   .home-title-col { display: flex; flex-direction: column; align-items: center; }
   /* The title never wraps, so its floor is capped by the screen width (min(…, 13vw)): with a large default
      font size or a zoomed phone it still fits. At the default 16 px, 13vw = 2.6rem at 320 px, so nothing
@@ -99,7 +99,7 @@
     .home-actions { margin-top: 1.25rem; }
   }
   /* Phones held upright, and narrow zoomed windows (the header has no Join button below 30rem): the logo
-     beside the title, as on the poster, and tighter spacing, so Join stays on the first screen in both
+     beside the title, as on the flyer, and tighter spacing, so Join stays on the first screen in both
      languages. The logo, the gap and the title's floor give way to the screen width (min(…, vw)), so the
      row still fits with a large default font size. */
   @media (max-width: 29.99rem) {
@@ -131,7 +131,7 @@
   /* Mid widths: the Zoom card spans the row, so set the meeting ID and passcode side by side to keep
      each Copy button near its number (from 72rem the card is a column, too narrow for two) */
   @media (min-width: 48rem) and (max-width: 71.99rem) { .essential--zoom .kv { grid-template-columns: 1fr 1fr; } }
-  /* Wide: the Zoom card on the left, interpretation and cost stacked on the right */
+  /* Wide: the Zoom card on the left, program and cost stacked on the right */
   @media (min-width: 72rem) { .essentials-grid { grid-template-columns: 1.25fr 1fr; } .essential--zoom { grid-column: auto; grid-row: span 2; } }
   .essential { display: flex; flex-direction: column; gap: 0.875rem; --tint: var(--legacy-soft); --tint-fg: var(--legacy-text); border-top: 4px solid var(--legacy); }
   .essential-body { color: var(--muted); }
@@ -139,7 +139,7 @@
   .essential .kv { margin-top: 0.25rem; }
   /* The "more" link at the foot of each card: pinned to the bottom (so the links line up across a row) and
      only as wide as its text, so its focus ring and tap area are the link, not the empty card width.
-     44 px tall, like the other arrow links that stand alone (flyer, poster, program). */
+     44 px tall, like the other arrow links that stand alone (flyer, program). */
   .essential-more { display: flex; margin-top: auto; padding-top: 0.75rem; }
   .essential-more .link-arrow { min-height: 2.75rem; }
 

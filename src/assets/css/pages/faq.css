@@ -2,7 +2,7 @@
    Layout: a "Jump to" list (2×2 tiles on phones, a row of four on tablets, a sticky column from 64rem)
    beside the questions, which are grouped under headings; each question is a <details> accordion. */
 @layer components {
-  /* Each heading gets one of the flyer's thread colours (decoration only; all text keeps --fg). */
+  /* Each heading gets one of the thread colours (decoration only; all text keeps --fg). */
   [data-tone="blue"] { --tone: var(--c-recovery); --tone-text: var(--c-recovery-text); --tone-soft: var(--c-recovery-soft); }
   [data-tone="green"] { --tone: var(--c-unity); --tone-text: var(--c-unity-text); --tone-soft: var(--c-unity-soft); }
   [data-tone="gold"] { --tone: var(--c-service); --tone-text: var(--c-service-text); --tone-soft: var(--c-service-soft); }

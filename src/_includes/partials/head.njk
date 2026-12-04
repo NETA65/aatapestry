@@ -1,11 +1,11 @@
 {#- <head>: title, description, canonical, hreflang, social cards, icons, fonts, CSS and JSON-LD.
     Page front matter: title, description, noindex, translated (has an /es/ twin), ogImage, titleFonts
-    (preload the flyer lettering fonts on pages that show the title lockup), schema ("article" → og:type).
-    A noindex page (the 404) has no canonical and no og:url. Used by both layouts (base and poster). -#}
+    (preload the title lettering fonts on pages that show the title lockup), schema ("article" → og:type).
+    A noindex page (the 404) has no canonical and no og:url. Used by both layouts (base and flyer). -#}
 {%- set isHome = page.url == "/" or page.url == "/es/" -%}
 {%- set pageTitle = (title if (isHome and title) else ((title + " · " + site.name) if title else site.title)) | tokens | plain -%}
 {%- set pageDesc = ((description or (t.landing.metaDescription if lang == "es" else (site.metaDescription or site.description))) | tokens | plain) -%}
-{%- set ogAlt = (site.name + " — " + (when.date.longEs if lang == "es" else when.date.long) + ", " + (when.time.leadEs if lang == "es" else when.time.lead) + " · " + t.labels.online + " · " + t.labels.interpretationBadge) | plain -%}
+{%- set ogAlt = (site.name + " — " + (when.date.longEs if lang == "es" else when.date.long) + ", " + (when.time.leadEs if lang == "es" else when.time.lead) + " · " + t.labels.online + " · " + t.labels.free) | plain -%}
 {%- set canonical = page.url | absUrl -%}
 {%- set ogImageAbs = ogImage | absUrl -%}
 <meta charset="utf-8">
@@ -19,7 +19,7 @@
 <link rel="alternate" hreflang="es" href="{{ page.url | langUrl('es') | absUrl }}">
 <link rel="alternate" hreflang="x-default" href="{{ page.url | langUrl('en') | absUrl }}">
 {% endif %}
-{#- The browser bar's colour follows the header: the flyer's navy, or with the lighter background on the
+{#- The browser bar's colour follows the header: navy, or with the lighter background on the
     header's paper (data-light, theme-light.css); the inline script below and app.js switch them. -#}
 <meta name="theme-color" content="{{ site.themeColor }}" data-dark="{{ site.themeColor }}" data-light="#fffdf8">
 <meta name="color-scheme" content="light dark">
@@ -56,8 +56,8 @@
     The old home's FAQ answers (/#faq-cost …) keep their ids on the FAQ page. Own keys only, so #constructor
     or #toString never picks up an Object.prototype function. -#}
 <script>(function(){var h=location.hash.slice(1);if(!h)return;var M={{ ({
-  "en": { "join": "/join/", "zoom": "/join/", "accessibility": "/join/#interpretation", "program": "/program/", "schedule": "/program/", "faq": "/faq/", "questions": "/faq/", "contribute": "/contribute/", "seventh": "/contribute/", "flyer": "/flyer/", "share": "#share-title", "at-a-glance": "#essentials-title", "updates": "#essentials-title", "about": "#about-title", "legacies": "/principles/#legacies", "thirty-six": "/principles/", "meeting": "/principles/" },
-  "es": { "unirse": "/es/join/", "zoom": "/es/join/", "interpretacion": "/es/join/#interpretation", "programa": "/es/program/", "faq": "/es/faq/", "preguntas": "/es/faq/", "septima": "/es/contribute/", "contribuir": "/es/contribute/", "volante": "/es/flyer/", "compartir": "#share-title", "datos": "#essentials-title", "legados": "#about-title" }
+  "en": { "join": "/join/", "zoom": "/join/", "accessibility": "/join/#accessibility", "program": "/program/", "schedule": "/program/", "faq": "/faq/", "questions": "/faq/", "contribute": "/contribute/", "seventh": "/contribute/", "flyer": "/flyer/", "share": "#share-title", "at-a-glance": "#essentials-title", "updates": "#essentials-title", "about": "#about-title", "legacies": "/principles/#legacies", "thirty-six": "/principles/", "meeting": "/principles/" },
+  "es": { "unirse": "/es/join/", "zoom": "/es/join/", "programa": "/es/program/", "faq": "/es/faq/", "preguntas": "/es/faq/", "septima": "/es/contribute/", "contribuir": "/es/contribute/", "volante": "/es/flyer/", "compartir": "#share-title", "datos": "#essentials-title", "legados": "#about-title" }
 })[lang] | dump | safe }};var m=Object.prototype.hasOwnProperty.call(M,h)?M[h]:/^faq-[a-z0-9-]+$/.test(h)?"{{ '/es/faq/#' if lang == 'es' else '/faq/#' }}"+h:"";if(m)location.replace(m.charAt(0)==="#"?location.pathname+m:m)})()</script>
 {% endif %}
 

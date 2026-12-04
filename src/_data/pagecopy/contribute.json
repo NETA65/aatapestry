@@ -1,17 +1,14 @@
 {
-  "_readme": "How to contribute (/contribute/ and /es/contribute/). en and es must have the same keys. The Venmo username, the PayPal email and the links come from site.json → contributions (never type them here). Plain text unless marked: note.body, the steps and notes.items[].body accept simple Markdown (bold, links); in the Spanish copy, *italics* mark an English label in an app (*Private*) and are tagged lang=\"en\". Never write the PayPal email in Markdown (it would become an email link): the steps say \"the email address above\". paypal.steps are for PayPal's Send page (no PayPal link in site.json); paypal.stepsLink replace them when site.json → contributions.paypal.link is set. Link the questions address as [email the planning committee](mailto:{email}) (it gets the contributions subject line). Keep meta.description to about 160 characters.",
+  "_readme": "How to contribute (/contribute/ and /es/contribute/). en and es must have the same keys. The Venmo username, the PayPal email and the links come from site.json → contributions (never type them here). Plain text unless marked: the steps and notes.items[].body accept simple Markdown (bold, links); in the Spanish copy, *italics* mark an English label in an app (*Private*) and are tagged lang=\"en\". Never write the PayPal email in Markdown (it would become an email link): the steps say \"the email address above\". paypal.steps are for PayPal's Send page (no PayPal link in site.json); paypal.stepsLink replace them when site.json → contributions.paypal.link is set. Link the questions address as [email the planning committee](mailto:{email}) (it gets the contributions subject line). Keep meta.description to about 160 characters.",
   "en": {
     "meta": {
-      "description": "How to contribute by Venmo or PayPal to The Incredible Tapestry, the free online A.A. workshop. Contributions help pay for the Spanish and ASL interpreters."
+      "description": "How to contribute by Venmo or PayPal to The Incredible Tapestry, the free online A.A. workshop, in keeping with our Seventh Tradition."
     },
     "hero": {
       "eyebrow": "Seventh Tradition",
       "title": "How to contribute",
       "crumb": "How to contribute",
       "lead": "The workshop is free to attend, and contributions from A.A. members are welcome. You can contribute by Venmo (in the United States only) or by PayPal."
-    },
-    "note": {
-      "body": "**Your contributions will help pay for the interpreters**, who will make the workshop available in Spanish and in American Sign Language (ASL)."
     },
     "ways": {
       "heading": "Two ways to contribute"
@@ -72,16 +69,13 @@
   },
   "es": {
     "meta": {
-      "description": "Cómo contribuir por Venmo o PayPal a The Incredible Tapestry, el taller de A.A. gratuito en línea, para ayudar a pagar a los intérpretes de español y de ASL."
+      "description": "Cómo contribuir por Venmo o PayPal a The Incredible Tapestry, el taller de A.A. gratuito en línea, de acuerdo con nuestra Séptima Tradición."
     },
     "hero": {
       "eyebrow": "Séptima Tradición",
       "title": "Cómo contribuir",
       "crumb": "Cómo contribuir",
       "lead": "El taller es gratuito, y se agradecen las contribuciones de los miembros de A.A. Puede contribuir por Venmo (solo en los Estados Unidos) o por PayPal."
-    },
-    "note": {
-      "body": "**Sus contribuciones ayudarán a pagar a los intérpretes**, que harán posible seguir el taller en español y en lengua de señas americana (ASL)."
     },
     "ways": {
       "heading": "Dos formas de contribuir"

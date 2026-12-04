@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The website's logo: the primary mark (brand/src/mark.svg, mark-plain.svg) recoloured the way the
-// official flyer shows it — a dark disc with the triangle, its three words and the Venn circles in
+// workshop uses it — a dark disc with the triangle, its three words and the Venn circles in
 // bright legacy colours. brand/ is only read, never written.
 //
 //   src/assets/img/logo.svg         with the words Unity · Service · Recovery (hero, 404, social)
@@ -15,7 +15,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DISC = "#0B0F1E";
 const RING = "#2C3658";
 const STITCH = "#7C86A8";
-// brand colour → flyer colour (lines, words, Venn regions)
+// brand colour → site logo colour (lines, words, Venn regions)
 const MAP = {
   "#2F4FA2": "#4479F5", // Recovery
   "#1B8A6B": "#2FBF77", // Unity
@@ -28,7 +28,7 @@ const MAP = {
   "#3D3160": "#5B3FB4", // all three
 };
 
-function flyerize(svg) {
+function brighten(svg) {
   let s = svg.replace(/<\?xml[^>]*>/, "").trim();
   // The outer ring (first stroked circle) and the stitched ring (second), then the vertex dots.
   let ring = 0;
@@ -43,6 +43,6 @@ const out = path.join(root, "src/assets/img");
 fs.mkdirSync(out, { recursive: true });
 for (const [src, dest] of [["mark.svg", "logo.svg"], ["mark-plain.svg", "logo-plain.svg"]]) {
   const svg = fs.readFileSync(path.join(root, "brand/src", src), "utf8");
-  fs.writeFileSync(path.join(out, dest), flyerize(svg));
+  fs.writeFileSync(path.join(out, dest), brighten(svg));
   console.log(`✔ src/assets/img/${dest}`);
 }

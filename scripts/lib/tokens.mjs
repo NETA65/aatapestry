@@ -10,18 +10,17 @@
 //   {timeLong}/{timeLongEs}     when.time.leadLong(/Es)  11:00 AM – 7:00 PM Eastern Time (ET)
 //   {startsAlso}/{startsAlsoEs} when.time.startsAlso(/Es) 8:00 AM PT · 9:00 AM MT · 10:00 AM CT
 //   {rangesAlso}/{rangesAlsoEs} when.time.rangesAlso(/Es) 8:00 AM – 4:00 PM PT · …
-//   {start}/{startEs}           when.time.startZone(/Es)  11:00 AM ET / 11:00 a. m. ET (the flyer's "Starting at 11am ET")
+//   {start}/{startEs}           when.time.startZone(/Es)  11:00 AM ET / 11:00 a. m. ET ("Starting at 11:00 AM ET")
 //   {zoomId}         site.event.zoom.meetingId           824 7491 1898 (with no-break spaces, so it never wraps)
 //   {passcode}       site.event.zoom.passcode
-// Extras (harmless if unused): {endsAlso}/{endsAlsoEs}, {timeShort}/{timeShortEs}, {domain}, {url},
-// {pdfSize}/{jpgSize} (site.flyer), {joinUrl}.
+// Extras (harmless if unused): {endsAlso}/{endsAlsoEs}, {timeShort}/{timeShortEs}, {domain}, {url}, {joinUrl}.
 // The times from when.js carry no-break spaces (U+00A0) inside each time and range and before each " · ",
 // and an invisible word joiner (U+2060) after the range's dash. They only matter for line breaks on the web
 // pages; plain-text outputs (the .ics file, the social cards, Add to calendar, share messages, meta tags,
 // JSON-LD) pass through plain() below, which turns them back into ordinary spaces.
 //
 // {email}: every page prints the address itself ONCE, in the footer's questions band (on /flyer/ the
-// printable poster's line prints it too). In prose, link to it — [email the planning committee](mailto:{email})
+// flyer prints it too). In prose, link to it — [email the planning committee](mailto:{email})
 // — instead of a bare {email}.
 
 export function tokenMap({ site = {}, when = {} } = {}) {
@@ -29,7 +28,6 @@ export function tokenMap({ site = {}, when = {} } = {}) {
   const d = when.date || {};
   const ev = site.event || {};
   const z = ev.zoom || {};
-  const fl = site.flyer || {};
   return {
     email: (site.contact && site.contact.email) || "",
     date: d.long,
@@ -53,8 +51,6 @@ export function tokenMap({ site = {}, when = {} } = {}) {
     joinUrl: z.joinUrl,
     domain: site.domain,
     url: site.url,
-    pdfSize: fl.pdfSize,
-    jpgSize: fl.jpgSize,
   };
 }
 

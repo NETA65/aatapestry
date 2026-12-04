@@ -31,7 +31,7 @@ eleventyComputed:
 {% set p = "/es" if es else "" %}
 {% set tLocale = "es" if es else "en" %}
 {% set published = schedule.status == "published" and schedule.sessions and schedule.sessions.length %}
-{# Each legacy's thread (the flyer's Steps · Traditions · Concepts) and an icon per kind of session. #}
+{# Each legacy's thread (Steps · Traditions · Concepts) and an icon per kind of session. #}
 {% set threadKeys = { "recovery": "steps", "unity": "traditions", "service": "concepts" } %}
 {% set kindIcons = { "opening": "door-open", "talk": "presentation", "session": "messages-square", "reflection": "sparkles", "interactive": "heart-handshake", "ensemble": "users", "break": "coffee", "lunch": "utensils", "closing": "flag" } %}
 {# The kinds that get a tag: opening, closing, breaks and lunch already say what they are. #}

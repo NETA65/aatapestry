@@ -1,9 +1,8 @@
 # =====================================================================
 #  Build & Deploy — builds the site with Eleventy + Tailwind, regenerates
-#  the brand assets (QR codes follow site.json), renders the printable
-#  poster PDFs (EN + ES), checks the HTML and links, and publishes to
-#  GitHub Pages. The official flyer (brand/flyer/) is published as committed;
-#  nothing here generates it.
+#  the brand assets (QR codes follow site.json), renders the
+#  flyer (PDFs and images, EN + ES), checks the HTML and links, and
+#  publishes to GitHub Pages.
 #
 #  Runs:
 #   · on every push to main (settings, content or code changed);
@@ -62,7 +61,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - name: Cache Chrome (for the poster PDF)
+      - name: Cache Chrome (for the flyer PDF)
         uses: actions/cache@v4
         with:
           path: ~/.cache/puppeteer
@@ -76,16 +75,16 @@ jobs:
         env:
           ELEVENTY_RUN_MODE: build
 
-      - name: Poster PDF + PNG (the site still deploys if this fails)
+      - name: Flyer PDF + images (the site still deploys if this fails)
         id: pdf
         run: npm run pdf
         continue-on-error: true
 
-      - name: Warn when the committed poster files were published instead
+      - name: Warn when the committed flyer files were published instead
         if: steps.pdf.outcome == 'failure'
         run: |
-          echo "::warning::npm run pdf failed; this deploy ships the committed brand/poster files. Check they still match the poster on /flyer/ and /es/flyer/."
-          echo "- ⚠️ Poster PDF/PNG step failed: the committed brand/poster files were published." >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::npm run pdf failed; this deploy ships the committed brand/flyer files. Check they still match the flyer on /flyer/ and /es/flyer/."
+          echo "- ⚠️ Flyer PDF/image step failed: the committed brand/flyer files were published." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Validate HTML and internal links
         run: npm test
@@ -102,7 +101,7 @@ jobs:
           echo "## Build" >> "$GITHUB_STEP_SUMMARY"
           echo "- Pages: $(find _site -name 'index.html' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
           echo "- Zoom: $(node -p "const s=require('./src/_data/site.json').event.zoom; s.meetingId+' / '+s.passcode+' (updated '+s.lastUpdated+')'")" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Poster files: $(ls brand/poster 2>/dev/null | tr '\n' ' ')" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Flyer files: $(ls brand/flyer 2>/dev/null | tr '\n' ' ')" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the schedules alive (GitHub pauses cron triggers in repos with no commits for 60 days)
         if: github.event_name == 'schedule'

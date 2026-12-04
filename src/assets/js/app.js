@@ -93,8 +93,8 @@
   window.addEventListener("storage", (e) => { if (e.key === THEME_KEY || e.key === null) setLight(e.newValue === "light"); });
 
   /* ---------- The language switch keeps the section ---------- */
-  // Both languages use the same section ids (interpretation, etiquette, time-zones, faq-* …), so
-  // /join/#interpretation switches to /es/join/#interpretation. Only the links to the page's twin carry
+  // Both languages use the same section ids (captions, etiquette, time-zones, faq-* …), so
+  // /join/#captions switches to /es/join/#captions. Only the links to the page's twin carry
   // data-lang-switch (not the English-only pages' link to the Spanish home page); the skip link's #main is left out.
   const twins = $$("a[data-lang-switch]");
   if (twins.length) {

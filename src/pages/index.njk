@@ -15,8 +15,8 @@ eleventyComputed:
   title: "{{ i18n[plang].landing.pageTitle }}"
   description: "{% if plang == 'es' %}{{ i18n.es.landing.metaDescription }}{% endif %}"
 ---
-{#- The home page, / and /es/: the flyer as a web page (logo, title, date, times, Join + Add to calendar),
-    then the three things people need (Zoom, interpretation, cost), what the day is, and the flyer to
+{#- The home page, / and /es/: the workshop at a glance (logo, title, date, times, Join + Add to calendar),
+    then the three things people need (Zoom, program, cost), what the day is, and the flyer to
     share. Every other detail has its own page. Copy: src/_data/pagecopy/home.json (c) and i18n (t). -#}
 {% import "macros/ui.njk" as ui %}
 {% set c = pagecopy.home[lang] %}
@@ -27,7 +27,7 @@ eleventyComputed:
 {#- The program counts as published only once it has sessions (the same test as program.njk). -#}
 {% set programPublished = schedule.status == "published" and schedule.sessions and schedule.sessions.length %}
 
-{# ============ HERO: the flyer, as a web page ============ #}
+{# ============ HERO: the workshop at a glance ============ #}
 <section class="home-hero thread-bg on-dark">
   <div class="container-page home-hero-inner">
     <p class="home-hero-lang no-print"><a href="{{ page.url | langUrl(otherLang) }}" class="chip" lang="{{ otherLang }}" hreflang="{{ otherLang }}">{% icon "languages", "icon icon-sm" %}<span>{{ c.hero.langPill }}</span></a></p>
@@ -63,14 +63,13 @@ eleventyComputed:
     <ul class="chip-row home-chips">
       <li class="chip">{% icon "heart-handshake", "icon icon-sm" %}{{ t.labels.free }}</li>
       <li class="chip">{% icon "circle-check", "icon icon-sm" %}{{ t.labels.noRegistration }}</li>
-      <li class="chip">{% icon "languages", "icon icon-sm" %}{{ t.labels.interpretationBadge }}</li>
     </ul>
 
     {% include "partials/countdown.njk" %}
   </div>
 </section>
 
-{# ============ ESSENTIALS: Zoom · interpretation · cost ============ #}
+{# ============ ESSENTIALS: Zoom · program · cost ============ #}
 <section class="section" aria-labelledby="essentials-title">
   <div class="container-page">
     {% set noticeClass = "mb-8" %}{% include "partials/notice.njk" %}
@@ -84,10 +83,10 @@ eleventyComputed:
         <p class="essential-more">{{ ui.arrowLink(p + "/join/", c.essentials.zoom.link) }}</p>
       </article>
       <article class="card essential" data-legacy="unity">
-        <span class="card-icon">{% icon "languages", "icon" %}</span>
-        <h3 class="h-card">{{ c.essentials.interpretation.title }}</h3>
-        <p class="essential-body">{{ c.essentials.interpretation.body | tokens | mdInline | replace("<em>", em) | safe }}</p>
-        <p class="essential-more">{{ ui.arrowLink(p + "/join/#interpretation", c.essentials.interpretation.link) }}</p>
+        <span class="card-icon">{% icon "clipboard-list", "icon" %}</span>
+        <h3 class="h-card">{{ c.essentials.program.title }}</h3>
+        <p class="essential-body">{{ c.essentials.program.body | tokens | mdInline | replace("<em>", em) | safe }}</p>
+        <p class="essential-more">{{ ui.arrowLink(p + "/program/", c.essentials.program.link) }}</p>
       </article>
       <article class="card essential" data-legacy="service">
         <span class="card-icon">{% icon "heart-handshake", "icon" %}</span>
@@ -141,18 +140,18 @@ eleventyComputed:
 {# ============ THE FLYER + SHARE ============ #}
 <section class="section" aria-labelledby="share-title">
   <div class="container-page flyer-band">
-    {% set fl = site.flyer %}
+    {% set fl = flyer[lang] %}
     <a href="{{ p }}/flyer/" class="flyer-thumb">
       <picture>
-        <source type="image/webp" srcset="{{ fl.base }}-600.webp 600w, {{ fl.base }}-1000.webp 1000w" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 16rem, 70vw">
-        <img src="{{ fl.base }}-600.jpg" srcset="{{ fl.base }}-600.jpg 600w, {{ fl.base }}-1000.jpg 1000w" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 16rem, 70vw" width="{{ fl.width }}" height="{{ fl.height }}" alt="{{ c.flyer.alt }}" loading="lazy" decoding="async">
+        <source type="image/webp" srcset="{{ fl.srcset }}" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 16rem, 70vw">
+        <img src="{{ fl.jpg }}" width="{{ fl.width }}" height="{{ fl.height }}" alt="{{ c.flyer.alt }}" loading="lazy" decoding="async">
       </picture>
     </a>
     <div>
       <h2 class="h-section" id="share-title">{{ c.flyer.heading }}</h2>
       <p class="lead mt-4">{{ c.flyer.body }}</p>
       <div class="btn-row mt-6 no-print">
-        <a href="{{ fl.pdf }}" class="btn btn-primary" download>{% icon "download", "icon" %}<span>{{ c.flyer.download }}</span></a>
+        <a href="{{ fl.letter }}" class="btn btn-primary" download type="application/pdf">{% icon "download", "icon" %}<span>{{ c.flyer.download }}</span></a>
         {{ ui.arrowLink(p + "/flyer/", c.flyer.more) }}
       </div>
       <div class="mt-6">{% set sharePath = "" %}{% include "partials/share.njk" %}</div>

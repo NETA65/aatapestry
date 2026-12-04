@@ -1,175 +1,83 @@
 {
-  "_readme": "The flyer & poster page (/flyer/ and /es/flyer/): the committee's official flyer (English) with its downloads, sharing and full text, and the printable poster (#printable-poster; the Spanish poster is the only Spanish printable). en and es must have the same keys. Plain text unless noted: englishNote, stale.text and text.body accept simple Markdown. Write the date, times, Zoom numbers and file sizes only as tokens ({date}, {time}, {start}, {startEs}, {pdfSize}, {jpgSize}, {domain}…); the Zoom ID, passcode and link in the flyer's text and on the poster come from site.json. On /es/flyer/ the template turns the decimal point of {pdfSize}/{jpgSize} into a comma (1,4 MB). Keep meta.description to about 160 characters after tokens. Never write {email} here: the footer prints the address on every page (and the poster sheet prints it), so the flyer's text links to it (i18n contact.linkText). jump: the links into the page under the hero. poster.panel is the screen panel beside the poster; poster.sheet is printed on the poster itself (with i18n landing.eyebrow, landing.subline, landing.gloss, legacies.*, labels.* and contact.body). scripts/pdf.mjs renders the #poster element to brand/poster/ (Letter and A4 PDF, 300-dpi PNG).",
+  "_readme": "The flyer page (/flyer/ and /es/flyer/): the workshop's one-page flyer, in English and in Spanish, with a panel to print, download and share it, and the flyer itself as a preview. en and es must have the same keys. All plain text. Write the date, times and Zoom numbers only as tokens ({date}, {dateEs}…); the date, times, Zoom ID, passcode and QR codes on the flyer come from site.json, so it is never out of date. Keep meta.description to about 160 characters after tokens. Never write {email} here: the footer prints the address on every page (and the flyer prints it). panel and share are the screen cards beside the flyer; sheet is printed on the flyer itself (with i18n landing.eyebrow, landing.subline, landing.gloss, legacies.*, labels.* and contact.body). scripts/pdf.mjs renders the #flyer-sheet element to brand/flyer/ (Letter and A4 PDF, 300-dpi PNG, and the small images for the web pages).",
   "en": {
     "meta": {
-      "title": "Flyer & poster",
-      "description": "The official flyer and a printable poster for The Incredible Tapestry, a free online A.A. workshop on {date}. PDF or image downloads."
+      "title": "Flyer",
+      "description": "The flyer for The Incredible Tapestry, a free online A.A. workshop on {date}: print it, download it as a PDF or an image, or share it."
     },
     "hero": {
       "eyebrow": "Spread the word",
-      "title": "Flyer & poster",
-      "crumb": "Flyer & poster",
-      "lead": "The official flyer is the one to share and pass along; the poster is its printer-friendly version, on a light background with QR codes for Zoom and this website."
+      "title": "Flyer",
+      "crumb": "Flyer",
+      "lead": "One page to print, download and pass along. It is easy on a home printer, and its QR codes open the Zoom meeting and this website."
     },
-    "jump": {
-      "label": "On this page",
-      "flyer": "The official flyer",
-      "poster": "Printable poster",
-      "text": "The flyer’s text"
-    },
-    "englishNote": "",
-    "stale": {
-      "text": "The Zoom details printed on this flyer are out of date.",
-      "link": "Use the current details on How to join"
-    },
-    "flyer": {
-      "heading": "The official flyer"
-    },
-    "image": {
-      "alt": "The official flyer for The Incredible Tapestry, a 1-day online A.A. workshop on {date}, {time}, on Zoom (opens the full-size image)",
-      "caption": "Select the flyer to open it full size."
-    },
-    "downloads": {
-      "heading": "Download the flyer",
-      "pdf": "Flyer (PDF)",
-      "pdfMeta": "1 page · Letter size · {pdfSize}",
-      "jpg": "Print-quality image (JPG)",
-      "jpgMeta": "300 dpi · {jpgSize}"
+    "panel": {
+      "heading": "Print or download",
+      "print": "Print the flyer",
+      "tip": "Printing this page prints the flyer only. Print at actual size (100%) with background graphics turned on.",
+      "letter": "PDF · Letter",
+      "letterMeta": "8.5 × 11 in",
+      "a4": "PDF · A4",
+      "a4Meta": "210 × 297 mm",
+      "png": "Image (PNG)",
+      "pngMeta": "300 dpi, for sharing or a print shop",
+      "other": "Volante en español"
     },
     "share": {
       "heading": "Share the flyer"
     },
-    "text": {
-      "summary": "Read the flyer’s text",
-      "hint": "For screen readers, translation tools and anyone who prefers text",
-      "overline": "A 1-day online workshop",
-      "title": "The Incredible Tapestry",
-      "subline": "How the Steps, Traditions and Concepts weave this incredible tapestry",
-      "body": "Come join us for a 1-day, online Incredible Tapestry workshop similar to the Tapestry meetings held previously in Raynham, Mass. Starting at {start}, there will be a series of presentations which look at how the Steps, Traditions and Concepts weave this incredible tapestry with plenty of time for sharing and asking questions.",
-      "strands": "Steps · Traditions · Concepts",
-      "burst": "Presentations · Sharing · Questions and more!",
-      "cost": "The meeting is free, but there will be some expenses for interpretation, which will be provided in Spanish and ASL, and contributions will be welcomed. No pre-registration is required.",
-      "zoomId": "Zoom ID",
-      "passcode": "Passcode",
-      "link": "Link",
-      "program": "The program will be available on the website, {domain}, shortly.",
-      "programLink": "See the program",
-      "questions": "For questions:"
-    },
-    "poster": {
-      "heading": "Printable poster",
-      "lead": "One page with a light background that’s easy on a home printer. Both QR codes work from paper: one opens the Zoom meeting, the other this website.",
-      "panel": {
-        "heading": "Print or download",
-        "print": "Print the poster",
-        "tip": "Printing this page prints the poster only. Print at actual size (100%) with background graphics turned on; to print the flyer, use its PDF.",
-        "letter": "PDF · Letter",
-        "letterMeta": "8.5 × 11 in",
-        "a4": "PDF · A4",
-        "a4Meta": "210 × 297 mm",
-        "png": "Image (PNG)",
-        "pngMeta": "300 dpi, for sharing or a print shop",
-        "other": "Póster en español",
-        "preview": "Preview"
-      },
-      "sheet": {
-        "the": "The",
-        "incredible": "Incredible",
-        "tapestry": "Tapestry",
-        "scanZoom": "Scan to join on Zoom",
-        "scanSite": "Scan for the website & updates",
-        "freeSub": "Contributions help pay for the interpreters",
-        "registrationSub": "Newcomers warmly welcome",
-        "interpretation": "Interpretation",
-        "interpretationSub": "Spanish & ASL (American Sign Language)",
-        "fine": "Hosted by A.A. members. Not affiliated with or endorsed by Alcoholics Anonymous World Services, Inc."
-      }
+    "preview": "Preview",
+    "sheet": {
+      "the": "The",
+      "incredible": "Incredible",
+      "tapestry": "Tapestry",
+      "scanZoom": "Scan to join on Zoom",
+      "scanSite": "Scan for the website & updates",
+      "freeSub": "Contributions from A.A. members are welcome",
+      "registrationSub": "Newcomers warmly welcome",
+      "presentations": "Presentations",
+      "presentationsSub": "Plenty of time for sharing and questions",
+      "fine": "Hosted by A.A. members. Not affiliated with or endorsed by Alcoholics Anonymous World Services, Inc."
     }
   },
   "es": {
     "meta": {
-      "title": "Volante y póster",
-      "description": "Volante oficial (en inglés) y póster imprimible en español de The Incredible Tapestry, {dateEs}. Descárguelos en PDF o imagen."
+      "title": "Volante",
+      "description": "El volante de The Incredible Tapestry, un taller de A.A. gratuito en línea, {dateEs}: imprímalo, descárguelo en PDF o imagen, o compártalo."
     },
     "hero": {
       "eyebrow": "Correr la voz",
-      "title": "Volante y póster",
-      "crumb": "Volante y póster",
-      "lead": "El volante oficial es para compartir y hacer circular; el póster es su versión fácil de imprimir, en español, con fondo claro y códigos QR para Zoom y para este sitio web."
+      "title": "Volante",
+      "crumb": "Volante",
+      "lead": "Una página para imprimir, descargar y hacer circular. Gasta poca tinta, y sus códigos QR abren la reunión de Zoom y este sitio web."
     },
-    "jump": {
-      "label": "En esta página",
-      "flyer": "El volante oficial",
-      "poster": "Póster imprimible",
-      "text": "Texto del volante"
-    },
-    "englishNote": "El volante oficial está en inglés. En esta página puede [leer su texto completo en español](#flyer-text), y también hay un [póster imprimible en español](#printable-poster).",
-    "stale": {
-      "text": "Los datos de Zoom impresos en este volante ya no están vigentes.",
-      "link": "Use los datos actuales de Cómo unirse"
-    },
-    "flyer": {
-      "heading": "El volante oficial"
-    },
-    "image": {
-      "alt": "Volante oficial (en inglés) de The Incredible Tapestry, un taller de A.A. en línea de un día, el {dateEs}, {timeEs}, por Zoom (abre la imagen en tamaño completo)",
-      "caption": "Toque o haga clic en el volante para verlo en tamaño completo."
-    },
-    "downloads": {
-      "heading": "Descargar el volante",
-      "pdf": "Volante (PDF, en inglés)",
-      "pdfMeta": "1 página · tamaño carta · {pdfSize}",
-      "jpg": "Imagen para imprimir (JPG)",
-      "jpgMeta": "300 dpi · {jpgSize}"
+    "panel": {
+      "heading": "Imprimir o descargar",
+      "print": "Imprimir el volante",
+      "tip": "Al imprimir esta página se imprime solo el volante. Imprima a tamaño real (100 %) con los gráficos de fondo activados.",
+      "letter": "PDF · carta",
+      "letterMeta": "8,5 × 11 pulgadas",
+      "a4": "PDF · A4",
+      "a4Meta": "210 × 297 mm",
+      "png": "Imagen (PNG)",
+      "pngMeta": "300 dpi, para compartir o para una imprenta",
+      "other": "Flyer in English"
     },
     "share": {
       "heading": "Compartir el volante"
     },
-    "text": {
-      "summary": "Leer el texto del volante",
-      "hint": "En español, para lectores de pantalla, traductores y quien prefiera leer el texto",
-      "overline": "Un taller en línea de un día",
-      "title": "The Incredible Tapestry",
-      "subline": "Cómo los Pasos, las Tradiciones y los Conceptos entretejen este increíble tapiz",
-      "body": "Los invitamos a acompañarnos en The Incredible Tapestry, un taller en línea de un día parecido a las reuniones Tapestry que se realizaron anteriormente en Raynham, Massachusetts. A partir de las {startEs}, habrá una serie de presentaciones sobre cómo los Pasos, las Tradiciones y los Conceptos entretejen este increíble tapiz, con bastante tiempo para compartir y hacer preguntas.",
-      "strands": "Pasos · Tradiciones · Conceptos",
-      "burst": "Presentaciones · Compartir · ¡Preguntas y más!",
-      "cost": "El taller es gratuito, pero la interpretación, que se ofrecerá en español y en ASL, tendrá algunos gastos, y se agradecerán las contribuciones. No se requiere inscripción previa.",
-      "zoomId": "ID de Zoom",
-      "passcode": "Código de acceso",
-      "link": "Enlace",
-      "program": "El programa estará disponible próximamente en el sitio web, {domain}.",
-      "programLink": "Ver el programa",
-      "questions": "Para preguntas:"
-    },
-    "poster": {
-      "heading": "Póster imprimible",
-      "lead": "Una página en español con fondo claro, que gasta poca tinta. Los dos códigos QR funcionan desde el papel: uno abre la reunión de Zoom y el otro, este sitio web.",
-      "panel": {
-        "heading": "Imprimir o descargar",
-        "print": "Imprimir el póster",
-        "tip": "Al imprimir esta página se imprime solo el póster. Imprima a tamaño real (100 %) con los gráficos de fondo activados; para imprimir el volante, use su PDF.",
-        "letter": "PDF · carta",
-        "letterMeta": "8,5 × 11 pulgadas",
-        "a4": "PDF · A4",
-        "a4Meta": "210 × 297 mm",
-        "png": "Imagen (PNG)",
-        "pngMeta": "300 dpi, para compartir o para una imprenta",
-        "other": "Poster in English",
-        "preview": "Vista previa"
-      },
-      "sheet": {
-        "the": "The",
-        "incredible": "Incredible",
-        "tapestry": "Tapestry",
-        "scanZoom": "Escanee para unirse por Zoom",
-        "scanSite": "Escanee para visitar el sitio web",
-        "freeSub": "Las contribuciones ayudan a pagar a los intérpretes",
-        "registrationSub": "Los recién llegados son muy bienvenidos",
-        "interpretation": "Interpretación",
-        "interpretationSub": "Español y ASL (lengua de señas americana)",
-        "fine": "Organizado por miembros de A.A. No está afiliado a Alcoholics Anonymous World Services, Inc. ni cuenta con su respaldo."
-      }
+    "preview": "Vista previa",
+    "sheet": {
+      "the": "The",
+      "incredible": "Incredible",
+      "tapestry": "Tapestry",
+      "scanZoom": "Escanee para unirse por Zoom",
+      "scanSite": "Escanee para visitar el sitio web",
+      "freeSub": "Se agradecen contribuciones de miembros de A.A.",
+      "registrationSub": "Los recién llegados son muy bienvenidos",
+      "presentations": "Presentaciones",
+      "presentationsSub": "Con bastante tiempo para compartir y preguntar",
+      "fine": "Organizado por miembros de A.A. No está afiliado a Alcoholics Anonymous World Services, Inc. ni cuenta con su respaldo."
     }
   }
 }

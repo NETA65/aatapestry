@@ -2,15 +2,15 @@
 // The social cards (link previews): src/assets/img/og.png (English) and og-es.png (Spanish), 1200 × 630.
 // Every page's <head> points at them (src/_includes/partials/head.njk; ogImage in pages.11tydata.js).
 //
-// A flyer-style card drawn with HTML/CSS and photographed by headless Chrome (Puppeteer, like
+// A card drawn with HTML/CSS and photographed by headless Chrome (Puppeteer, like
 // scripts/pdf.mjs): the navy "thread" background, the logo, the gold THE INCREDIBLE over the cream
 // script Tapestry, "A 1-day online A.A. workshop", the gold date ribbon, the time bar (ET first, then
-// PT · MT · CT, like the flyer) and "Online on Zoom · Spanish & ASL interpretation · Free".
+// PT · MT · CT, like the flyer) and "Online on Zoom · Free · No pre-registration".
 //
 // Everything comes from data, so re-run it whenever the date, the times or the wording change:
 //   site.json                       the name, the date and time (through when.js)
 //   src/_data/when.js               the formatted date and times (EN/ES)
-//   src/_data/i18n.json             landing.eyebrow, landing.gloss, labels.online / interpretationBadge / free
+//   src/_data/i18n.json             landing.eyebrow, landing.gloss, labels.online / free / noRegistration
 //   src/_data/pagecopy/home.json    hero.the / incredible / tapestry (the title lettering)
 // Fonts are the self-hosted @fontsource files (Playfair Display 900, Great Vibes, Fraunces, Inter);
 // the logo is src/assets/img/logo.svg and the braid src/assets/img/braid.svg. No network access.
@@ -64,8 +64,8 @@ function cardText(lang) {
     also: when.also.map((a) => ({ time: plain(es ? a.startEs : a.start), zone: a.short })), // 8:00 AM PT …
     facts: [
       { icon: "video", text: tr(lang, "labels.online", "Online on Zoom") },
-      { icon: "languages", text: tr(lang, "labels.interpretationBadge", "Spanish & ASL interpretation") },
       { icon: "heart-handshake", text: tr(lang, "labels.free", "Free") },
+      { icon: "circle-check", text: tr(lang, "labels.noRegistration", "No pre-registration") },
     ],
   };
 }
@@ -122,7 +122,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; 
     repeating-linear-gradient(45deg, rgb(251 245 233 / 0.045) 0 2px, transparent 2px 14px),
     repeating-linear-gradient(-45deg, rgb(251 245 233 / 0.03) 0 2px, transparent 2px 14px);
 }
-/* The four thread colours along the bottom edge, like the flyer's yarn. */
+/* The four thread colours along the bottom edge, like yarn. */
 .card::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
   background: linear-gradient(90deg, var(--blue) 0 25%, var(--green) 25% 50%, var(--orange) 50% 75%, var(--purple) 75% 100%);
@@ -186,7 +186,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; 
 .bar-zone:first-of-type { border-left-color: rgb(251 245 233 / 0.2); }
 .bar-zone small { font-family: "Inter", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.04em; color: var(--gold-300); }
 
-/* ---- Bottom: where, interpretation, cost ---- */
+/* ---- Bottom: where, cost, registration ---- */
 .facts { margin-top: 18px; display: flex; align-items: center; gap: 12px; list-style: none; white-space: nowrap; }
 .fact {
   display: flex; align-items: center; gap: 10px; padding: 7px 18px 7px 14px; border-radius: 999px;

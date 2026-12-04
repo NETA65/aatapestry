@@ -1,5 +1,5 @@
 {
-  "_readme": "The questions and answers on the FAQ page (/faq/ shows q and a; /es/faq/ shows qEs and aEs), also published there as FAQPage JSON-LD. id is a stable kebab-case key and becomes the anchor #faq-<id>, e.g. /faq/#faq-cost (old links to the home page's #contribute section used to go there); never rename or reuse one (retired: contact, raynham). group puts the question under a heading on the page: one of the keys of groups in src/_data/pagecopy/faq.json (attending, on-the-day, legacies, sharing), which also sets the order of the headings; a question with an unknown group is shown under the last heading. Within a group, questions appear in the order below. q and qEs are plain text; a and aEs accept simple Markdown (bold, links; in aEs, *italics* mark an English Zoom label such as *Interpretation* and are tagged lang=\"en\") and stay to one to three sentences: answer the question, then link to the page that owns the details (Zoom details: /join/; interpretation: /join/#interpretation; etiquette and anonymity: /join/#etiquette; times and Add to calendar: /program/; flyer and poster: /flyer/, the poster itself at /flyer/#printable-poster; Venmo, PayPal and contributions: /contribute/), and Spanish answers link to the Spanish pages (/es/join/…). Write the date, times, Zoom numbers and the site's address ONLY as tokens ({date}, {time}, {rangesAlso}, {domain}…), which the build fills in from site.json. Every page already prints the questions address once (in the footer), so an answer links to it, [email the planning committee](mailto:{email}) / [escriba al comité organizador](mailto:{email}), and never writes a bare {email}; subject (optional) names the i18n contact.* subject line that link gets (default: contact.subject). Every item needs all four text fields.",
+  "_readme": "The questions and answers on the FAQ page (/faq/ shows q and a; /es/faq/ shows qEs and aEs), also published there as FAQPage JSON-LD. id is a stable kebab-case key and becomes the anchor #faq-<id>, e.g. /faq/#faq-cost (old links to the home page's #contribute section used to go there); never rename or reuse one (retired: contact, raynham). group puts the question under a heading on the page: one of the keys of groups in src/_data/pagecopy/faq.json (attending, on-the-day, legacies, sharing), which also sets the order of the headings; a question with an unknown group is shown under the last heading. Within a group, questions appear in the order below. q and qEs are plain text; a and aEs accept simple Markdown (bold, links; in aEs, *italics* mark an English Zoom label and are tagged lang=\"en\") and stay to one to three sentences: answer the question, then link to the page that owns the details (Zoom details: /join/; etiquette and anonymity: /join/#etiquette; times and Add to calendar: /program/; flyer: /flyer/; Venmo, PayPal and contributions: /contribute/), and Spanish answers link to the Spanish pages (/es/join/…). Write the date, times, Zoom numbers and the site's address ONLY as tokens ({date}, {time}, {rangesAlso}, {domain}…), which the build fills in from site.json. Every page already prints the questions address once (in the footer), so an answer links to it, [email the planning committee](mailto:{email}) / [escriba al comité organizador](mailto:{email}), and never writes a bare {email}; subject (optional) names the i18n contact.* subject line that link gets (default: contact.subject). Every item needs all four text fields.",
   "items": [
     {
       "id": "who-can-attend",
@@ -13,17 +13,17 @@
       "id": "registration-zoom",
       "group": "attending",
       "q": "Do I need to register, and where is the Zoom link?",
-      "a": "No pre-registration is required. The Zoom link, meeting ID and passcode are on [How to join](/join/), with step-by-step help, and on the [official flyer](/flyer/).",
+      "a": "No pre-registration is required. The Zoom link, meeting ID and passcode are on [How to join](/join/), with step-by-step help, and on the [flyer](/flyer/).",
       "qEs": "¿Hay que inscribirse? ¿Dónde está el enlace de Zoom?",
-      "aEs": "No se requiere inscripción previa. El enlace de Zoom, el ID de reunión y el código de acceso están en [Cómo unirse](/es/join/), con instrucciones paso a paso, y también en el [volante oficial](/es/flyer/)."
+      "aEs": "No se requiere inscripción previa. El enlace de Zoom, el ID de reunión y el código de acceso están en [Cómo unirse](/es/join/), con instrucciones paso a paso, y también en el [volante](/es/flyer/)."
     },
     {
       "id": "cost",
       "group": "attending",
       "q": "What does it cost, and can I contribute?",
-      "a": "The workshop is free. Contributions will help pay for the Spanish and ASL interpreters, and you can make them by Venmo or PayPal: see [How to contribute](/contribute/). In keeping with our Seventh Tradition, we are self-supporting through our own contributions, so we accept them from A.A. members only.",
+      "a": "The workshop is free. Contributions are welcome, and you can make them by Venmo or PayPal: see [How to contribute](/contribute/). In keeping with our Seventh Tradition, we are self-supporting through our own contributions, so we accept them from A.A. members only.",
       "qEs": "¿Cuánto cuesta? ¿Se puede contribuir?",
-      "aEs": "El taller es gratuito. Las contribuciones ayudarán a pagar a los intérpretes de español y de ASL, y puede hacerlas por Venmo o PayPal: vea [Cómo contribuir](/es/contribute/). De acuerdo con nuestra Séptima Tradición, nos mantenemos con nuestras propias contribuciones, así que solo las aceptamos de miembros de A.A."
+      "aEs": "El taller es gratuito. Se agradecen las contribuciones, y puede hacerlas por Venmo o PayPal: vea [Cómo contribuir](/es/contribute/). De acuerdo con nuestra Séptima Tradición, nos mantenemos con nuestras propias contribuciones, así que solo las aceptamos de miembros de A.A."
     },
     {
       "id": "times",
@@ -40,14 +40,6 @@
       "a": "There will be a series of presentations on how the Steps, Traditions and Concepts weave this incredible tapestry, with plenty of time for sharing and asking questions. The [program](/program/) lists each session with its times, along with the topics for the Bear Hugs Kettle sharing.",
       "qEs": "¿Cómo será el día?",
       "aEs": "Habrá una serie de presentaciones sobre cómo los Pasos, las Tradiciones y los Conceptos entretejen este increíble tapiz, con bastante tiempo para compartir y hacer preguntas. El [programa](/es/program/) presenta cada sesión con sus horarios, junto con los temas para compartir en el Bear Hugs Kettle."
-    },
-    {
-      "id": "interpretation",
-      "group": "on-the-day",
-      "q": "Is there Spanish or ASL interpretation?",
-      "a": "Yes. Interpretation will be provided in Spanish and ASL, through Zoom’s **Interpretation** (globe) button. The [interpretation instructions](/join/#interpretation) walk you through it on a computer or a phone.",
-      "qEs": "¿Habrá interpretación en español y en ASL?",
-      "aEs": "Sí. Habrá interpretación en español y en ASL (lengua de señas americana), con el botón **Interpretación** (*Interpretation*, el globo terráqueo) de Zoom. Las [instrucciones de interpretación](/es/join/#interpretation) explican cómo usarla en la computadora o en el teléfono."
     },
     {
       "id": "recording-courtesy",
@@ -77,9 +69,9 @@
       "id": "flyer",
       "group": "sharing",
       "q": "Can my group announce the workshop or share the flyer?",
-      "a": "Please do. Announce it at your meetings, send the website link ([{domain}](/)) to your district and intergroup, and print the [official flyer](/flyer/) or the printer-friendly [poster](/flyer/#printable-poster) for your home group’s bulletin board. The workshop is put on by A.A. members for A.A. members, not by A.A.W.S. or the General Service Office, so announce it as you would any other workshop in your area.",
+      "a": "Please do. Announce it at your meetings, send the website link ([{domain}](/)) to your district and intergroup, and print the [flyer](/flyer/) for your home group’s bulletin board. The workshop is put on by A.A. members for A.A. members, not by A.A.W.S. or the General Service Office, so announce it as you would any other workshop in your area.",
       "qEs": "¿Mi grupo puede anunciar el taller o compartir el volante?",
-      "aEs": "Sí, por favor. Anúncielo en sus reuniones, envíe el enlace del sitio web ([{domain}](/es/)) a su distrito y a su oficina intergrupal, e imprima el [volante oficial](/es/flyer/) (en inglés) o el [póster en español](/es/flyer/#printable-poster), fácil de imprimir, para la cartelera de su grupo base. El taller lo organizan miembros de A.A. para miembros de A.A., no A.A.W.S. ni la Oficina de Servicios Generales, así que puede anunciarlo como cualquier otro taller de su área."
+      "aEs": "Sí, por favor. Anúncielo en sus reuniones, envíe el enlace del sitio web ([{domain}](/es/)) a su distrito y a su oficina intergrupal, e imprima el [volante](/es/flyer/) para la cartelera de su grupo base. El taller lo organizan miembros de A.A. para miembros de A.A., no A.A.W.S. ni la Oficina de Servicios Generales, así que puede anunciarlo como cualquier otro taller de su área."
     },
     {
       "id": "share-zoom",

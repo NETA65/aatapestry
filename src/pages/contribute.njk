@@ -14,7 +14,7 @@ eleventyComputed:
   description: "{{ pagecopy.contribute[plang].meta.description }}"
 ---
 {#- How to contribute, /contribute/ and /es/contribute/: the ONE page with the ways to contribute (Venmo,
-    PayPal), what contributions pay for (the interpreters) and the Seventh Tradition note. The home page's
+    PayPal) and the Seventh Tradition note. The home page's
     Free card, the FAQ (#faq-cost) and the calendar file link here instead of repeating it.
     The facts (Venmo username, PayPal email, optional PayPal link) are in site.json → contributions; the links,
     from scripts/lib/contributions.mjs (src/_data/contributions.js: k.venmo, k.paypal, null when unset);
@@ -74,9 +74,7 @@ eleventyComputed:
 {# ============ THE TWO WAYS: Venmo · PayPal ============ #}
 <section class="section-tight" aria-labelledby="ways">
   <div class="container-page">
-    {#- What contributions pay for: the note the committee asked for, first thing under the hero. -#}
-    <p class="contribute-note">{% icon "languages", "icon" %}<span>{{ c.note.body | tokens | mdInline | replace("<em>", em) | safe }}</span></p>
-    <h2 class="h-section contribute-ways-title" id="ways">{{ c.ways.heading }}</h2>
+    <h2 class="h-section" id="ways">{{ c.ways.heading }}</h2>
     <div class="contribute-ways">
       {% if k.venmo %}{{ wayCard("venmo", k.venmo, c.venmo, "recovery", "smartphone", k.venmo.handle, k.venmo.handle, "brand/qr/qr-venmo.svg", c.venmo.steps) }}{% endif %}
       {% if k.paypal %}{{ wayCard("paypal", k.paypal, c.paypal, "unity", "wallet", k.paypal.email, k.paypal.email, ("brand/qr/qr-paypal.svg" if k.paypal.link else ""), (c.paypal.stepsLink if k.paypal.link else c.paypal.steps)) }}{% endif %}

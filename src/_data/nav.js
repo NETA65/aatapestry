@@ -1,7 +1,5 @@
 // The site menu, per language. Labels come from i18n.json (t.nav[key]). The header shows `main`;
-// the footer shows `main` under "The workshop" and `resources` under "Resources". `short` (optional)
-// names a shorter label for the wide header's one-line menu ("Flyer" for "Flyer & poster": the long one
-// would push the site name onto two lines at 1024 px); the Menu drop-down and the footer use the full one. The study pages
+// the footer shows `main` under "The workshop" and `resources` under "Resources". The study pages
 // (/principles/) and the updates feed are English only, so the Spanish menus mark those links as
 // English (lang: "en"). The calendar file is a plain link (no `download`): iOS Safari then offers to
 // add the event. `type` (optional) is the linked file's media type. `bar: false` keeps an item out of the
@@ -18,7 +16,7 @@ const en = {
   main: [
     { key: "program", href: "/program/" },
     { key: "join", href: "/join/" },
-    { key: "flyer", short: "flyerShort", href: "/flyer/" },
+    { key: "flyer", href: "/flyer/" },
     { key: "faq", href: "/faq/" },
     { key: "contribute", href: "/contribute/", bar: false },
     { key: "principles", href: "/principles/" },
@@ -33,7 +31,7 @@ const es = {
   main: [
     { key: "program", href: "/es/program/" },
     { key: "join", href: "/es/join/" },
-    { key: "flyer", short: "flyerShort", href: "/es/flyer/" },
+    { key: "flyer", href: "/es/flyer/" },
     { key: "faq", href: "/es/faq/" },
     { key: "contribute", href: "/es/contribute/", bar: false },
   ],

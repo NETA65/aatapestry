@@ -1,6 +1,6 @@
 /* =====================================================================
    The Incredible Tapestry — design system (Tailwind CSS v4)
-   Drawn from the official flyer: deep navy, gold lettering, a cream script
+   Deep navy, gold lettering, a cream script
    "Tapestry", and the bright thread colours of the three legacies.
 
    Order: page stylesheets (imported) → tokens → fonts → base → layout →
@@ -21,7 +21,6 @@
 @import "./pages/faq.css";
 @import "./pages/contribute.css";
 @import "./pages/principles.css";
-@import "./pages/poster.css";
 @import "./pages/misc.css";
 @import "./theme-light.css";
 @source "../../_includes";
@@ -164,7 +163,7 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-wrap: break-word;
-    /* Lining figures everywhere: Playfair Display (the flyer's title face) defaults to old-style
+    /* Lining figures everywhere: Playfair Display (the title face) defaults to old-style
        figures ("ıı:oo"); Inter and Fraunces already use lining figures. */
     font-variant-numeric: lining-nums;
   }
@@ -401,7 +400,7 @@
   [data-legacy="service"] { --legacy: var(--c-service); --legacy-text: var(--c-service-text); --legacy-soft: var(--c-service-soft); }
   [data-legacy="all"] { --legacy: var(--accent); --legacy-text: var(--accent); --legacy-soft: var(--accent-soft); }
 
-  /* ---------- Dark "flyer" surfaces: header, page heroes, footer (light ones with the lighter background: theme-light.css) ---------- */
+  /* ---------- Dark navy surfaces: header, page heroes, footer (light ones with the lighter background: theme-light.css) ---------- */
   .on-dark { color: var(--color-cream); }
   .on-dark a:not(.btn) { color: var(--color-gold-300); }
   .on-dark a:not(.btn):hover { color: var(--color-gold-200); }
@@ -416,7 +415,7 @@
       radial-gradient(45% 60% at 105% 105%, rgb(245 170 44 / 0.16), transparent 60%),
       var(--color-navy-900);
   }
-  /* A faint woven texture, like the flyer's threads seen from far away. */
+  /* A faint woven texture, like threads seen from far away. */
   .thread-bg::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
@@ -447,18 +446,18 @@
   }
 
   /* ---------- Brand pieces ---------- */
-  /* The flyer's title: gold "THE INCREDIBLE" over a cream script "Tapestry". */
+  /* The title: gold "THE INCREDIBLE" over a cream script "Tapestry". */
   .lockup { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
   .lockup-the, .lockup-incredible { font-family: var(--font-title); font-weight: 900; text-transform: uppercase; }
-  /* (Lining figures, like the flyer's: set once on body, see @layer base.) */
+  /* (Lining figures: set once on body, see @layer base.) */
   .lockup-the { font-size: 0.3em; letter-spacing: 0.2em; margin-bottom: 0.06em; padding-left: 0.2em; }
   .lockup-incredible { font-size: 1em; letter-spacing: 0; line-height: 0.92; }
-  /* As on the flyer, the top of Tapestry's T just touches the foot of INCREDIBLE (margin-top measured on
+  /* The top of Tapestry's T just touches the foot of INCREDIBLE (margin-top measured on
      the rendered glyphs, 320 to 1920 px wide: at -0.2em the T ran half-way up the letters; the home hero
      takes the extra height back above THE, pages/home.css). Tapestry is also drawn above the gold lines:
      .gold-text's filter makes each gold line a stacking context, which paints after ordinary text, so
-     without position + z-index a swash that reaches INCREDIBLE would go under it. The printable poster
-     sets its own margin (poster.css). */
+     without position + z-index a swash that reaches INCREDIBLE would go under it. The flyer
+     sets its own margin (pages/flyer.css). */
   .lockup-tapestry {
     position: relative; z-index: 1;
     font-family: var(--font-script); font-weight: 400; font-size: 1.38em; line-height: 0.8;
@@ -478,7 +477,7 @@
     .lockup-tapestry { margin-top: 0.05em; line-height: 1.1; text-shadow: none; }
   }
 
-  /* The date ribbon, like the flyer's gold brush stroke */
+  /* The date ribbon, like a gold brush stroke */
   .date-ribbon {
     display: inline-block; position: relative;
     padding: 0.5rem 1.75rem 0.55rem;

@@ -1,11 +1,11 @@
 <!doctype html>
-{#- The layout of the page that holds the printable poster (/flyer/ and /es/flyer/, src/pages/flyer.njk): the
-    same page as layouts/base.njk (keep the two in step), plus a print page of Letter size with no margins.
-    On paper only #poster prints, as exactly one page (src/assets/css/pages/poster.css hides the header, the
-    footer, the hero, the flyer and the poster's screen panel).
+{#- The layout of the page that holds the flyer (/flyer/ and /es/flyer/, src/pages/flyer.njk): the same page
+    as layouts/base.njk (keep the two in step), plus a print page of Letter size with no margins.
+    On paper only #flyer-sheet prints, as exactly one page (src/assets/css/pages/flyer.css hides the header,
+    the footer, the hero and the flyer's screen panel).
     scripts/pdf.mjs declares an A4 @page of its own for the A4 PDF; a later @page rule wins, so keep this one
     an unnamed @page. -#}
-<html lang="{{ lang }}" class="poster-page">
+<html lang="{{ lang }}" class="flyer-page">
 <head>
 {% include "partials/head.njk" %}
 <style media="print">@page { size: letter; margin: 0; }</style>

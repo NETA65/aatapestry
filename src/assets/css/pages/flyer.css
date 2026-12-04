@@ -1,101 +1,38 @@
-/* Flyer & poster page (/flyer/ and /es/flyer/) — src/pages/flyer.njk: the hero's links into the page and
-   part 1, the official flyer. Part 2, the printable poster (and the page on paper), is in ./poster.css.
-   Imported by ../main.css. The download list (.dl-list / .dl-item) serves both parts. */
+/* The flyer page (/flyer/ and /es/flyer/) — src/pages/flyer.njk + src/_includes/layouts/flyer.njk: the panel to
+   print, download and share the flyer, the flyer itself as a preview, and that page on paper (the flyer
+   alone). Imported by ../main.css.
+
+   THE FLYER is a Letter sheet (8.5 × 11 in) that scales with its width: every size inside is in cqw
+   (1cqw = 1% of the sheet's width), so the screen preview, the PDFs and the 300-dpi PNG are one design.
+   It stays light (paper) in dark mode too, and redefines the colour tokens it uses to their light values.
+   scripts/pdf.mjs: at a 900 px-wide screen #flyer-sheet is 816 px (8.5 in) wide; :root[data-size="a4"] = A4.
+   On screen the sheet may grow taller (never wider) when a reader's text-spacing styles need room.
+   The sheet is full: Letter leaves about 2 cqw to spare in Spanish (3.5 in English), so measure after any change. */
 @layer components {
-  /* ---------- The hero's links to the page's parts (chips on the navy hero, 44 px tall to tap) ---------- */
-  .flyer-jump .chip { min-height: 2.75rem; padding-inline: 1rem; font-weight: 600; text-decoration: none; transition: background-color 0.15s; }
-  .flyer-jump .chip:hover { background: rgb(251 245 233 / 0.18); text-decoration: underline; }
+  /* ---------- The screen page around the flyer ---------- */
+  .flyer-stage { background: var(--bg-alt); }
+  .flyer-layout { display: grid; gap: clamp(1.75rem, 4vw, 2.5rem); }
+  .flyer-layout > * { min-width: 0; }
+  /* Below 64rem the panel shares the sheet's 8.5in column, so the cards, the link and the sheet line up. */
+  .flyer-panel { display: grid; gap: 1rem; align-content: start; width: 100%; max-width: 8.5in; margin-inline: auto; }
+  @media (min-width: 44rem) and (max-width: 63.99rem) {
+    .flyer-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .flyer-links { grid-column: 1 / -1; }
+  }
+  @media (min-width: 64rem) {
+    .flyer-layout { grid-template-columns: minmax(17rem, 20rem) minmax(0, 1fr); align-items: start; }
+    .flyer-panel { max-width: none; }
+  }
+  .flyer-tip { display: flex; gap: 0.5rem; align-items: flex-start; margin-top: 1rem; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+  .flyer-tip .icon { margin-top: 0.2rem; }
+  .flyer-links { display: grid; gap: 0.125rem; padding-inline: 0.25rem; }
+  .flyer-links .link-arrow { min-height: 2.75rem; }
+  .flyer-preview { display: grid; justify-items: center; gap: 0.75rem; }
+  .flyer-preview-label { justify-self: stretch; text-align: center; }
+  /* Phones: the flyer itself first, then the cards (nothing in the preview takes focus, so the Tab order holds). */
+  @media (max-width: 43.99rem) { .flyer-preview { order: -1; } }
 
-  /* ---------- Layout ----------
-     Phones: the heading, the flyer, then the downloads, sharing, and the flyer's text last.
-     Tablets: the downloads and sharing side by side under the flyer.
-     Wide screens: the heading across the top; the flyer with its text below it | the cards beside them,
-     flush with the page's edges like the header and hero (the flyer column stops at 38rem, which the img
-     `sizes` in flyer.njk assumes; the cards take the rest, never under 23rem).
-     The grid's gap spaces the heading, so .section-head's own bottom margin is dropped here. */
-  .flyer-layout { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); }
-  .flyer-head, .flyer-top, .flyer-aside, .flyer-text { min-width: 0; width: 100%; max-width: 36rem; margin-inline: auto; }
-  .flyer-head { margin-bottom: 0; }
-  .flyer-top { display: grid; gap: 1.25rem; align-content: start; }
-  .flyer-aside { display: grid; gap: clamp(1rem, 2.5vw, 1.5rem); align-content: start; }
-  @media (min-width: 44rem) and (max-width: 59.99rem) {
-    .flyer-aside { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (min-width: 60rem) {
-    .flyer-layout {
-      grid-template-columns: minmax(0, 38rem) minmax(23rem, 1fr); grid-template-rows: auto auto 1fr;
-      grid-template-areas: "head head" "top aside" "text aside"; align-items: start; column-gap: 3rem; row-gap: 1.25rem;
-    }
-    .flyer-top { grid-area: top; }
-    .flyer-aside { grid-area: aside; }
-    .flyer-text { grid-area: text; }
-    .flyer-head, .flyer-top, .flyer-aside, .flyer-text { max-width: none; margin-inline: 0; }
-    .flyer-head { grid-area: head; max-width: 46rem; margin-bottom: 0.75rem; }
-  }
-
-  /* The out-of-date Zoom warning (only when site.flyer's Zoom details differ from the site's) */
-  .notice.flyer-stale { background: var(--c-service-soft); border-color: color-mix(in srgb, var(--c-service) 55%, transparent); }
-  .notice.flyer-stale .icon { color: var(--c-service-text); }
-  .flyer-top .notice a, .flyer-text-body a { font-weight: 600; text-decoration: underline; }
-
-  /* ---------- The flyer image ---------- */
-  .flyer-figure { margin: 0; }
-  .flyer-frame {
-    position: relative; display: block; line-height: 0;
-    border-radius: 0.875rem; overflow: hidden; background: var(--color-navy-900);
-    box-shadow: 0 30px 60px -30px rgb(7 10 20 / 0.55), 0 0 0 1px var(--line);
-  }
-  .flyer-frame img { display: block; width: 100%; transition: transform 0.25s ease; }
-  .flyer-frame:hover img { transform: scale(1.012); }
-  .flyer-zoom {
-    position: absolute; right: 0.625rem; bottom: 0.625rem;
-    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px;
-    background: rgb(11 15 30 / 0.72); color: var(--color-cream); border: 1px solid rgb(251 245 233 / 0.3);
-    transition: background-color 0.15s;
-  }
-  .flyer-frame:hover .flyer-zoom, .flyer-frame:focus-visible .flyer-zoom { background: rgb(11 15 30 / 0.92); }
-  .flyer-caption { margin-top: 0.875rem; font-size: 0.875rem; line-height: 1.5; color: var(--muted); text-align: center; text-wrap: balance; }
-
-  /* ---------- The flyer's text, in a disclosure ---------- */
-  .flyer-text { border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
-  .flyer-text > summary {
-    list-style: none; cursor: pointer;
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon heading chev" "icon hint chev";
-    column-gap: 0.875rem; align-items: center;
-    min-height: 2.75rem; padding: 1rem 1.25rem; border-radius: var(--radius-card);
-  }
-  .flyer-text > summary::-webkit-details-marker { display: none; }
-  .flyer-text-icon {
-    grid-area: icon; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px;
-    background: var(--info-bg); color: var(--c-recovery-text);
-  }
-  .flyer-text-heading { grid-area: heading; font-size: 1.125rem; line-height: 1.3; }
-  .flyer-text-hint { grid-area: hint; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
-  .flyer-text > summary .chev { grid-area: chev; color: var(--muted); transition: transform 0.15s; }
-  .flyer-text > summary:hover .flyer-text-heading { color: var(--link); }
-  .flyer-text[open] > summary { border-bottom: 1px solid var(--line); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-  .flyer-text[open] > summary .chev { transform: rotate(180deg); }
-  .flyer-text-body { display: grid; gap: 0.875rem; padding: 1.25rem clamp(1.25rem, 3vw, 1.5rem) 1.5rem; font-size: 1rem; line-height: 1.6; }
-  .flyer-text-body > .eyebrow { margin-bottom: -0.5rem; }
-  .flyer-text-title { font-family: var(--font-title); font-weight: 900; font-size: 1.75rem; line-height: 1.1; color: var(--fg); }
-  .flyer-text-subline { margin-top: -0.375rem; font-family: var(--font-display); font-style: italic; font-weight: 500; color: var(--muted); }
-  .flyer-text-when {
-    display: flex; flex-direction: column; gap: 0.125rem;
-    padding: 0.75rem 1rem; border-radius: 0.5rem; border-left: 4px solid var(--color-gold-500); background: var(--bg-alt);
-  }
-  .flyer-text-strands { font-weight: 600; }
-  .flyer-text-zoom { display: grid; gap: 0.375rem; }
-  .flyer-text-zoom > div { display: flex; flex-wrap: wrap; column-gap: 0.5rem; }
-  .flyer-text-zoom dt { font-weight: 600; }
-  .flyer-text-zoom dt::after { content: ":"; }
-  .flyer-text-zoom dd { min-width: 0; }
-  .flyer-text-zoom .font-mono { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0.02em; }
-  .flyer-text-url { overflow-wrap: anywhere; word-break: break-all; }
-
-  /* ---------- Side cards ---------- */
-  .flyer-card { display: flex; flex-direction: column; }
-
-  /* ---------- Download list (the flyer's card and the poster's panel) ---------- */
+  /* ---------- Download list ---------- */
   .dl-list { display: grid; gap: 0.5rem; margin-top: 1rem; }
   .dl-item {
     display: flex; align-items: center; gap: 0.875rem;
@@ -116,5 +53,168 @@
   .dl-go { flex: none; color: var(--muted); transition: color 0.15s, transform 0.15s; }
   .dl-item:hover .dl-go { color: var(--fg); transform: translateY(1px); }
 
-  /* On paper this page is the poster alone (./poster.css); the flyer prints from its PDF. */
+  /* ---------- The flyer (the sheet) ---------- */
+  .flyer-sheet {
+    /* Light, printed colours whatever the visitor's colour scheme. */
+    --fg: #171b30; --muted: #4a5068; --line: #e2d9c8; --bg: #fffdf8; --surface: #fff;
+    --c-recovery: #2f4fa2; --c-unity: #1b8a6b; --c-service: #d9941f;
+    --c-recovery-text: #2f4fa2; --c-unity-text: #156b53; --c-service-text: #8a5a0b;
+    --c-recovery-soft: #e3e9f7; --c-unity-soft: #ddf1ea; --c-service-soft: #fbefd6;
+    --ink: #171b30; --navy: #1b2447; --rule: #e2d9c8;
+    container-type: inline-size; position: relative; overflow: hidden;
+    width: min(100%, 8.5in); aspect-ratio: 8.5 / 11;
+    background: #fffdf8; color: var(--ink); color-scheme: light;
+    font-family: var(--font-sans); line-height: 1.3; text-align: left;
+    box-shadow: 0 1px 2px rgb(16 22 43 / 0.08), 0 28px 60px -28px rgb(16 22 43 / 0.5);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  :root[data-size="a4"] .flyer-sheet { width: 210mm; aspect-ratio: 210 / 297; }
+  /* A faint woven texture and a fine gold frame: very little ink. */
+  .flyer-weave {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(45deg, rgb(27 36 71 / 0.035) 0 0.18cqw, transparent 0.18cqw 2.2cqw),
+      repeating-linear-gradient(-45deg, rgb(27 36 71 / 0.03) 0 0.18cqw, transparent 0.18cqw 2.2cqw);
+  }
+  .flyer-weave::after { content: ""; position: absolute; inset: 2.2cqw; border: 0.22cqw solid #d8c79f; border-radius: 1.6cqw; }
+  .flyer-inner {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 1.2cqw;
+    padding: 4.2cqw 6.2cqw 4cqw; font-size: 2cqw;
+  }
+  .flyer-inner > * { flex-shrink: 0; }
+  /* On screen the sheet keeps its Letter shape but grows taller when a reader's text-spacing or other user
+     styles need more room (WCAG 1.4.12), instead of clipping the Zoom details. Normally the content fits, so
+     the preview and pdf.mjs's PNG are unchanged (100cqw × 11 / 8.5 = 1056 px at 816 px wide). On paper the
+     print block below fixes the sheet at 8.5 × 11 in (or A4) as before. overflow stays hidden on .flyer-sheet,
+     so the no-wrap lines can never cause sideways scrolling. */
+  @media screen {
+    .flyer-sheet, :root[data-size="a4"] .flyer-sheet { aspect-ratio: auto; }
+    .flyer-inner { position: relative; min-height: calc(100cqw * 11 / 8.5); }
+    :root[data-size="a4"] .flyer-inner { min-height: calc(100cqw * 297 / 210); }
+  }
+  :where(.flyer-sheet) :is(p, dl, ul, figure) { margin: 0; }
+
+  /* Logo + the title in print colours: gold "THE INCREDIBLE" over a navy script "Tapestry" */
+  .flyer-head { display: grid; grid-template-columns: 18cqw minmax(0, 1fr); gap: 3.4cqw; align-items: center; }
+  .flyer-logo { display: block; width: 18cqw; height: 18cqw; }
+  .flyer-title-wrap { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .flyer-title { margin: 0; font-size: 7.9cqw; line-height: 1; letter-spacing: 0; text-wrap: nowrap; }
+  .flyer-title .lockup-the { letter-spacing: 0.3em; }
+  .flyer-title .lockup-tapestry { margin-top: -0.1em; color: var(--navy); text-shadow: none; }
+  /* THE and INCREDIBLE sit 2cqw (about 0.25em of the title) higher than the shared lockup puts them, so the
+     swash of Tapestry's T only meets the foot of INCREDIBLE instead of running into C-R-E. A transform moves
+     the drawing, not the layout, so the full sheet keeps its height (and THE stays clear of the frame). */
+  .flyer-title .lockup-the, .flyer-title .lockup-incredible { transform: translateY(-2cqw); }
+  .flyer-gold {
+    background: linear-gradient(180deg, #e8b850 0%, #cf952f 40%, #a06a18 78%, #b98226 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  /* Forced colours (Windows contrast themes): each line's backplate would paint over the overlapping
+     lockup lines ("THE", the top of "INCREDIBLE"). Keep the lockup out of forced colours, drawn in the
+     theme's text colour on the theme's page colour, so all three lines stay whole and readable. */
+  @media (forced-colors: active) {
+    .flyer-title .lockup { forced-color-adjust: none; color: CanvasText; }
+    .flyer-title .lockup > span { color: CanvasText; background: none; text-shadow: none; filter: none; }
+  }
+  .flyer-braid { display: block; width: 100%; height: auto; margin-top: 1.2cqw; }
+  /* The braid's dark outlines become paper-coloured gaps, so the threads read as woven on a light page. */
+  .flyer-braid path[stroke="#070A14"] { stroke: #fffdf8; stroke-opacity: 1; }
+  .flyer-gloss { margin-top: 0.5cqw; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 2.3cqw; line-height: 1.2; color: var(--muted); }
+
+  .flyer-intro { text-align: center; }
+  .flyer-overline {
+    font-family: var(--font-title); font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em;
+    font-size: 4.1cqw; line-height: 1.1; color: var(--navy);
+  }
+  .flyer-sheet--es .flyer-overline { font-size: 3.6cqw; }
+  .flyer-subline {
+    margin-top: 0.8cqw; padding-inline: 3cqw;
+    font-family: var(--font-display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em;
+    font-size: 1.95cqw; line-height: 1.4; color: #3d4463; text-wrap: balance;
+  }
+
+  /* The date, on the gold ribbon (.date-ribbon in main.css), sized for the sheet */
+  .flyer-sheet .flyer-date { align-self: center; font-size: 4.3cqw; padding: 1.2cqw 4.4cqw 1.3cqw; white-space: nowrap; text-wrap: nowrap; }
+  .flyer-sheet--es .flyer-date.flyer-date { font-size: 3.8cqw; }
+
+  /* The time bar: ET first, then PT · MT · CT */
+  .flyer-time { border: 0.35cqw solid var(--navy); border-radius: 2cqw; background: #fff; overflow: hidden; text-align: center; }
+  .flyer-time-main { padding: 1cqw 2cqw 0.8cqw; font-family: var(--font-title); font-weight: 900; font-size: 5.2cqw; line-height: 1.15; color: var(--ink); }
+  .flyer-sheet--es .flyer-time-main { font-size: 4.4cqw; }
+  .flyer-time-zones { display: flex; border-top: 0.25cqw solid var(--rule); }
+  .flyer-time-zones p { flex: 1 1 0; padding: 0.7cqw 1cqw; font-family: var(--font-display); font-weight: 600; font-size: 2.5cqw; line-height: 1.2; color: var(--navy); white-space: nowrap; }
+  .flyer-time-zones p + p { border-left: 0.3cqw solid #e2a93b; }
+  .flyer-time-zones b { font-family: var(--font-sans); font-weight: 700; font-size: 0.82em; letter-spacing: 0.06em; color: #8a5a0b; }
+
+  /* The three strands, woven together in one row */
+  .flyer-strands { display: flex; justify-content: center; align-items: center; }
+  .flyer-strand { display: flex; align-items: center; gap: 1.2cqw; }
+  .flyer-strand + .flyer-strand::before {
+    content: ""; flex: none; width: 3.6cqw; height: 0.55cqw; margin-inline: 1.3cqw; border-radius: 1cqw;
+    background: linear-gradient(90deg, var(--prev-thread), var(--legacy));
+  }
+  .flyer-strand[data-legacy="unity"] { --prev-thread: var(--c-recovery); }
+  .flyer-strand[data-legacy="service"] { --prev-thread: var(--c-unity); }
+  .flyer-strand-icon {
+    display: grid; place-items: center; flex: none; width: 5.6cqw; height: 5.6cqw; border-radius: 50%;
+    background: var(--legacy-soft); color: var(--legacy-text); border: 0.5cqw solid var(--legacy);
+  }
+  .flyer-strand-icon .icon { width: 2.8cqw; height: 2.8cqw; }
+  .flyer-strand-name { display: block; font-family: var(--font-title); font-weight: 900; text-transform: uppercase; letter-spacing: 0.03em; font-size: 2.7cqw; line-height: 1.05; color: var(--legacy-text); }
+  .flyer-sheet--es .flyer-strand-name { font-size: 2.4cqw; }
+  .flyer-strand-legacy { display: block; margin-top: 0.3cqw; font-weight: 700; font-size: 1.45cqw; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+  /* Zoom: the meeting ID and passcode, the QR code to join, and the website's QR code */
+  .flyer-zoom {
+    display: grid; grid-template-columns: minmax(0, 1fr) 17.5cqw 17.5cqw; gap: 2.4cqw; align-items: center;
+    background: #fff; border: 0.3cqw solid #d9cdb4; border-radius: 2.4cqw; padding: 2.2cqw 2.6cqw;
+  }
+  .flyer-zoom-head { display: flex; align-items: center; gap: 1.4cqw; font-family: var(--font-display); font-weight: 600; font-size: 3.1cqw; line-height: 1.15; color: var(--navy); }
+  .flyer-zoom-badge { display: grid; place-items: center; flex: none; width: 5cqw; height: 5cqw; border-radius: 50%; background: var(--c-recovery); color: #fff; }
+  .flyer-zoom-badge .icon { width: 2.7cqw; height: 2.7cqw; }
+  .flyer-ids { display: grid; gap: 1.2cqw; margin-top: 1.8cqw; padding-left: 0.4cqw; }
+  .flyer-ids dt { font-size: 1.5cqw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.25; color: var(--muted); }
+  .flyer-ids dd { margin: 0.2cqw 0 0; font-family: var(--font-mono); font-size: 3.4cqw; font-weight: 700; line-height: 1.15; letter-spacing: 0.02em; white-space: nowrap; color: var(--ink); }
+  .flyer-qr { text-align: center; }
+  .flyer-qr-code { display: block; width: 13cqw; height: auto; margin-inline: auto; }
+  /* Forced colours (dark contrast themes) turn the white Zoom box into Canvas (black), but the QR stroke
+     (#1F2233) is not forced. Give each code its own white tile with a quiet zone so it stays visible and
+     scannable; content-box keeps the code 13cqw (the tile is 15cqw, inside the 17.5cqw column). */
+  @media (forced-colors: active) {
+    .flyer-qr-code { forced-color-adjust: none; background: #fff; box-sizing: content-box; padding: 1cqw; border-radius: 0.6cqw; }
+  }
+  .flyer-qr figcaption { margin-top: 0.9cqw; font-size: 1.45cqw; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.25; color: var(--ink); text-wrap: balance; }
+
+  /* Free · no pre-registration · presentations */
+  .flyer-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.2cqw; padding-block: 1.5cqw; border-block: 0.25cqw solid var(--rule); }
+  .flyer-fact { display: flex; gap: 1.1cqw; align-items: flex-start; }
+  .flyer-fact-icon { display: grid; place-items: center; flex: none; width: 4cqw; height: 4cqw; border-radius: 50%; background: var(--legacy-soft); color: var(--legacy-text); }
+  .flyer-fact-icon .icon { width: 2.2cqw; height: 2.2cqw; }
+  .flyer-fact b { display: block; font-size: 2cqw; font-weight: 700; line-height: 1.2; color: var(--ink); }
+  .flyer-fact b + span { display: block; margin-top: 0.3cqw; font-size: 1.55cqw; line-height: 1.3; color: var(--muted); }
+
+  /* Questions: the site's purple band, as a light pill */
+  .flyer-ask {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3cqw 1.2cqw;
+    padding: 1.3cqw 3cqw; border-radius: 99cqw; background: #f1eafa; border: 0.25cqw solid #d9c7f0;
+    font-family: var(--font-display); font-weight: 500; font-size: 2.3cqw; line-height: 1.2; color: #3a1f66;
+  }
+  .flyer-ask .icon { width: 2.9cqw; height: 2.9cqw; color: #6a3e9e; }
+  .flyer-ask b { font-weight: 700; font-size: 2.6cqw; color: #2b1650; }
+
+  .flyer-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 3cqw; }
+  .flyer-fine { max-width: 54cqw; font-size: 1.4cqw; line-height: 1.35; color: #5b6076; }
+  .flyer-url { font-family: var(--font-display); font-weight: 600; font-size: 3.8cqw; line-height: 1; letter-spacing: -0.01em; color: var(--c-recovery); white-space: nowrap; }
+}
+
+/* ---------- On paper: the flyer alone, exactly one page (the @page rule is in layouts/flyer.njk) ---------- */
+@media print {
+  html.flyer-page, .flyer-page body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .flyer-page body > :not(main), .flyer-page main > :not(.flyer-stage), .flyer-panel, .flyer-preview-label { display: none !important; }
+  .flyer-page main, .flyer-stage, .flyer-layout, .flyer-preview { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; background: none !important; }
+  .flyer-sheet { width: 8.5in !important; height: 11in !important; aspect-ratio: auto; box-shadow: none !important; break-inside: avoid; }
+  :root[data-size="a4"] .flyer-sheet { width: 210mm !important; height: 297mm !important; }
+  /* main.css prints the site's cream "Tapestry" in black; the flyer's is navy on paper too, as in the PNG. */
+  .flyer-sheet .lockup-tapestry { color: var(--navy); }
 }

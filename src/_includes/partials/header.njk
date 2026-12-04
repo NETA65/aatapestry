@@ -1,4 +1,4 @@
-{#- Site header (the flyer's dark navy; paper with the lighter background on, theme-light.css). Wide screens
+{#- Site header (dark navy; paper with the lighter background on, theme-light.css). Wide screens
     (from 1024 px, when it fits): logo, the menu, the language switch, the lighter-background button and
     the Join button. Narrower (or when the full menu does not fit, app.js → .nav-compact): logo, the
     lighter-background button, Join (from 480 px) and a Menu button that opens the same links plus Contact
@@ -25,7 +25,7 @@
     <nav class="nav-desktop" aria-label="{{ t.nav.primary }}">
       <ul class="flex items-center min-[72rem]:gap-0.5">
         {#- bar: false (nav.js) keeps an item out of this one-line menu only; the drop-down below lists it. -#}
-        {% for item in items %}{% if item.bar !== false %}<li><a href="{{ item.href }}" class="nav-link"{{ current(item.href) }}>{{ t.nav[item.short or item.key] }}</a></li>{% endif %}{% endfor %}
+        {% for item in items %}{% if item.bar !== false %}<li><a href="{{ item.href }}" class="nav-link"{{ current(item.href) }}>{{ t.nav[item.key] }}</a></li>{% endif %}{% endfor %}
       </ul>
     </nav>
 

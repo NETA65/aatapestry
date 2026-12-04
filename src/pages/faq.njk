@@ -60,7 +60,7 @@ eleventyComputed:
           <details class="faq-item" id="faq-{{ q.id }}">
             <summary class="faq-q"><span class="faq-q-text">{{ (q.qEs if es else q.q) | tokens }}</span><span class="faq-sign" aria-hidden="true"></span></summary>
             {% set answer = (q.aEs if es else q.a) | tokens | md | mailSubject(subject | tokens) %}
-            {# In the Spanish answers, *italics* mark an English Zoom label: *Interpretation*. #}
+            {# In the Spanish answers, *italics* mark an English Zoom label. #}
             <div class="faq-a prose">{{ ((answer | replace("<em>", '<em lang="en">')) if es else answer) | safe }}</div>
           </details>
           {% endfor %}

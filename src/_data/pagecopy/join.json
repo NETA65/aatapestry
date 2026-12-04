@@ -1,12 +1,12 @@
 {
-  "_readme": "How to join (/join/ and /es/join/), the ONE page with the Zoom details, the joining steps, Spanish/ASL interpretation and captions (#interpretation), Zoom etiquette and online anonymity (#etiquette) and website accessibility (#accessibility). en and es must have the same keys. Plain text unless marked: steps.items[].body, steps.tip, interpretation.cards[].computer/phone/note and accessibility.body accept simple Markdown (bold, italics, links). In the Spanish half, *italics* mark Zoom's English button names (the page adds lang=\"en\" to them), so use italics for nothing else there. Never write the Zoom numbers, date, times or email address here: the Zoom card shows them from site.json and when.js, and the questions address is printed once, in the footer. To point to it, link words to it, [email the planning committee](mailto:{email}) (the page adds a subject), never a bare {email}. The Spanish and ASL cards are shown only while site.json → event.interpretation lists their key (es, asl); the English page adds the Spanish card’s Spanish name from there (labelEs). The captions card is always shown.",
+  "_readme": "How to join (/join/ and /es/join/), the ONE page with the Zoom details, the joining steps, captions (#captions), Zoom etiquette and online anonymity (#etiquette) and website accessibility (#accessibility). en and es must have the same keys. Plain text unless marked: steps.items[].body, steps.tip, captions.computer/phone/note and accessibility.body accept simple Markdown (bold, italics, links). In the Spanish half, *italics* mark Zoom's English button names (the page adds lang=\"en\" to them), so use italics for nothing else there. Never write the Zoom numbers, date, times or email address here: the Zoom card shows them from site.json and when.js, and the questions address is printed once, in the footer. To point to it, link words to it, [email the planning committee](mailto:{email}) (the page adds a subject), never a bare {email}.",
   "en": {
     "meta": {
-      "description": "How to join The Incredible Tapestry on Zoom: the link, meeting ID and passcode, step-by-step help, and how to use the Spanish and ASL interpretation."
+      "description": "How to join The Incredible Tapestry on Zoom: the link, meeting ID and passcode, step-by-step help, captions, and Zoom etiquette and anonymity."
     },
     "hero": {
       "title": "How to join",
-      "lead": "The Zoom details, step-by-step help, and how to use the Spanish and ASL interpretation, all in one place."
+      "lead": "The Zoom details, step-by-step help and tips for the day, all in one place."
     },
     "zoom": {
       "heading": "Zoom details",
@@ -20,55 +20,32 @@
       "items": [
         {
           "title": "Open the Zoom meeting",
-          "body": "On the day, use **Join on Zoom** above, or open the Zoom app, choose **Join** and type in the meeting ID and passcode. No pre-registration is required. **No Zoom app yet?** On a phone or tablet, install the free Zoom app first. On a computer, the link offers to download it, or to join from your browser instead. **No computer, smartphone or tablet?** [Email the planning committee](mailto:{email}) to ask about joining by telephone (audio only, without interpretation or captions)."
+          "body": "On the day, use **Join on Zoom** above, or open the Zoom app, choose **Join** and type in the meeting ID and passcode. No pre-registration is required. **No Zoom app yet?** On a phone or tablet, install the free Zoom app first. On a computer, the link offers to download it, or to join from your browser instead. **No computer, smartphone or tablet?** [Email the planning committee](mailto:{email}) to ask about joining by telephone (audio only, without captions)."
         },
         {
           "title": "Choose your display name",
           "body": "If Zoom asks for a name, use your **first name and last initial**, like Maria G., rather than your full name: everyone in the meeting can see it."
         },
         {
-          "title": "Turn on interpretation, if you need it",
-          "body": "Would you like Spanish audio, ASL or captions? See [how to turn on interpretation and captions](#interpretation)."
+          "title": "Turn on captions, if you would like them",
+          "body": "If captions are turned on for the meeting, you can read along. See [how to turn on captions](#captions)."
         },
         {
           "title": "Settle in",
-          "body": "Stay muted unless you are sharing; it keeps background noise away from everyone, the interpreters included. To share or ask a question, use **Raise Hand** (under **Reactions**). There will be plenty of time for both."
+          "body": "Stay muted unless you are sharing; it keeps background noise away from everyone. To share or ask a question, use **Raise Hand** (under **Reactions**). There will be plenty of time for both."
         }
       ],
       "tipLabel": "Tip",
-      "tip": "Before the day, you can check your speaker, microphone and camera in a [Zoom test meeting](https://zoom.us/test). On the day, join a few minutes early if you can, so your audio and interpretation are ready before the first presentation."
+      "tip": "Before the day, you can check your speaker, microphone and camera in a [Zoom test meeting](https://zoom.us/test). On the day, join a few minutes early if you can, so your audio is ready before the first presentation."
     },
-    "interpretation": {
-      "heading": "Spanish & ASL interpretation",
-      "lead": "Spanish and American Sign Language (ASL) interpretation will be provided. Here is how to use it in Zoom, and how to see captions.",
-      "computer": "On a computer",
-      "phone": "On a phone or tablet",
-      "cards": [
-        {
-          "key": "es",
-          "title": "Spanish interpretation",
-          "summary": "Listen on a separate Spanish audio channel.",
-          "computer": "Click **Interpretation** (the globe) on the Zoom toolbar and choose **Spanish**.",
-          "phone": "Tap **More** (the three dots), then **Language Interpretation**, and choose **Spanish**.",
-          "note": "Turn on **Mute Original Audio** to hear only the Spanish, or leave it off to hear the speaker quietly underneath."
-        },
-        {
-          "key": "asl",
-          "title": "ASL interpretation",
-          "summary": "Keep an American Sign Language interpreter on screen.",
-          "computer": "If Zoom offers the **sign language view**, choose **ASL** from **Interpretation**: the interpreter opens in a separate window you can resize. If not, hover over the interpreter’s video, open its **…** menu and choose **Pin**.",
-          "phone": "Tap **More**, then **Language Interpretation**, and choose **ASL** if it is listed. If it is not, pin the interpreter’s video so it stays on screen.",
-          "note": "Not sure which video is the interpreter? Ask the host in the **Chat**."
-        },
-        {
-          "key": "captions",
-          "title": "Captions",
-          "summary": "If captions are turned on for the meeting, Zoom can show them.",
-          "computer": "Click **CC** (**Show Captions**) on the toolbar. **View Full Transcript** lets you read along and scroll back.",
-          "phone": "Tap **More**, then **Captions**.",
-          "note": "Captions are generated by software, not a person, so they may stumble on names and A.A. phrases: think of them as a help rather than a record."
-        }
-      ]
+    "captions": {
+      "heading": "Captions",
+      "lead": "If captions are turned on for the meeting, Zoom can show them.",
+      "computerLabel": "On a computer",
+      "computer": "Click **CC** (**Show Captions**) on the toolbar. **View Full Transcript** lets you read along and scroll back.",
+      "phoneLabel": "On a phone or tablet",
+      "phone": "Tap **More**, then **Captions**.",
+      "note": "Captions are generated by software, not a person, so they may stumble on names and A.A. phrases: think of them as a help rather than a record."
     },
     "etiquette": {
       "heading": "Zoom etiquette & online anonymity",
@@ -103,11 +80,11 @@
   },
   "es": {
     "meta": {
-      "description": "Cómo unirse por Zoom a The Incredible Tapestry: el enlace, el ID de reunión y el código de acceso, ayuda paso a paso y cómo usar la interpretación en español y en ASL."
+      "description": "Cómo unirse por Zoom a The Incredible Tapestry: el enlace, el ID de reunión y el código de acceso, ayuda paso a paso, subtítulos y normas de cortesía."
     },
     "hero": {
       "title": "Cómo unirse",
-      "lead": "Los datos de Zoom, la ayuda paso a paso y cómo usar la interpretación en español y en ASL, todo en un solo lugar."
+      "lead": "Los datos de Zoom, la ayuda paso a paso y consejos para el día, todo en un solo lugar."
     },
     "zoom": {
       "heading": "Datos de Zoom",
@@ -121,55 +98,32 @@
       "items": [
         {
           "title": "Abra la reunión de Zoom",
-          "body": "El día del taller, use **Unirse por Zoom**, aquí arriba, o abra la aplicación de Zoom, elija **Entrar** (*Join*) y escriba el ID de reunión y el código de acceso. No se requiere inscripción previa. **¿Aún no tiene Zoom?** En el teléfono o la tableta, instale primero la aplicación gratuita de Zoom. En la computadora, el enlace le ofrece descargarla o unirse desde el navegador (*Join from your browser*). **¿No tiene computadora, teléfono inteligente ni tableta?** [Escriba al comité organizador](mailto:{email}) para preguntar cómo unirse por teléfono (solo audio, sin interpretación ni subtítulos)."
+          "body": "El día del taller, use **Unirse por Zoom**, aquí arriba, o abra la aplicación de Zoom, elija **Entrar** (*Join*) y escriba el ID de reunión y el código de acceso. No se requiere inscripción previa. **¿Aún no tiene Zoom?** En el teléfono o la tableta, instale primero la aplicación gratuita de Zoom. En la computadora, el enlace le ofrece descargarla o unirse desde el navegador (*Join from your browser*). **¿No tiene computadora, teléfono inteligente ni tableta?** [Escriba al comité organizador](mailto:{email}) para preguntar cómo unirse por teléfono (solo audio, sin subtítulos)."
         },
         {
           "title": "Elija su nombre en pantalla",
           "body": "Si Zoom le pide un nombre, use su **nombre de pila y la inicial del apellido**, por ejemplo, María G., y no su nombre completo: todos los participantes lo pueden ver."
         },
         {
-          "title": "Active la interpretación, si la necesita",
-          "body": "¿Quiere escuchar en español, ver la interpretación en ASL o leer subtítulos? Vea [cómo activar la interpretación y los subtítulos](#interpretation)."
+          "title": "Active los subtítulos, si los desea",
+          "body": "Si los subtítulos están activados en la reunión, puede leerlos en pantalla. Vea [cómo activar los subtítulos](#captions)."
         },
         {
           "title": "Acomódese",
-          "body": "Mantenga el micrófono en silencio, salvo al compartir; así nadie, ni siquiera los intérpretes, tiene que lidiar con ruido de fondo. Para compartir o hacer una pregunta, use **Levantar la mano** (*Raise Hand*), en **Reacciones** (*Reactions*). Habrá bastante tiempo para ambas cosas."
+          "body": "Mantenga el micrófono en silencio, salvo al compartir; así nadie tiene que lidiar con ruido de fondo. Para compartir o hacer una pregunta, use **Levantar la mano** (*Raise Hand*), en **Reacciones** (*Reactions*). Habrá bastante tiempo para ambas cosas."
         }
       ],
       "tipLabel": "Consejo",
-      "tip": "Antes del taller, puede probar el altavoz, el micrófono y la cámara en una [reunión de prueba de Zoom](https://zoom.us/test). El día del taller, si puede, entre unos minutos antes, para tener listos el audio y la interpretación antes de la primera presentación."
+      "tip": "Antes del taller, puede probar el altavoz, el micrófono y la cámara en una [reunión de prueba de Zoom](https://zoom.us/test). El día del taller, si puede, entre unos minutos antes, para tener listo el audio antes de la primera presentación."
     },
-    "interpretation": {
-      "heading": "Interpretación en español y en ASL",
-      "lead": "Habrá interpretación en español y en lengua de señas americana (ASL). A continuación se explica cómo usarla en Zoom y cómo ver los subtítulos.",
-      "computer": "En la computadora",
-      "phone": "En el teléfono o la tableta",
-      "cards": [
-        {
-          "key": "es",
-          "title": "Interpretación en español",
-          "summary": "Escuche el taller por un canal de audio aparte, en español.",
-          "computer": "En la barra de herramientas de Zoom, haga clic en **Interpretación** (*Interpretation*, el globo terráqueo) y elija **Español** (*Spanish*).",
-          "phone": "Toque **Más** (*More*, los tres puntos), luego **Interpretación de idiomas** (*Language Interpretation*), y elija **Español** (*Spanish*).",
-          "note": "Con **Silenciar audio original** (*Mute Original Audio*) activado se escucha únicamente la voz en español; si lo deja apagado, la voz original se sigue oyendo de fondo, más baja."
-        },
-        {
-          "key": "asl",
-          "title": "Interpretación en ASL",
-          "summary": "Tenga siempre a la vista a un intérprete de lengua de señas americana.",
-          "computer": "Si Zoom ofrece la **vista de lengua de señas** (*sign language view*), elija **ASL** desde **Interpretación** (*Interpretation*): el intérprete aparece en una ventana aparte, de tamaño ajustable. Si no, pase el cursor sobre el video del intérprete, abra su menú **…** y elija **Fijar** (*Pin*).",
-          "phone": "Toque **Más** (*More*), luego **Interpretación de idiomas** (*Language Interpretation*), y elija **ASL** si aparece. Si no aparece, fije el video del intérprete para tenerlo siempre a la vista.",
-          "note": "¿No sabe cuál es el video del intérprete? Escríbale al anfitrión por el **Chat**."
-        },
-        {
-          "key": "captions",
-          "title": "Subtítulos",
-          "summary": "Si los subtítulos están activados en la reunión, Zoom puede mostrarlos.",
-          "computer": "Haga clic en **CC** (**Mostrar subtítulos**, *Show Captions*) en la barra de herramientas. Con **Ver transcripción completa** (*View Full Transcript*) puede leerlos y volver atrás.",
-          "phone": "Toque **Más** (*More*) y luego **Subtítulos** (*Captions*).",
-          "note": "Los genera un programa, no una persona, así que a veces tropiezan con los nombres y las frases de A.A.: son una ayuda, no un registro fiel."
-        }
-      ]
+    "captions": {
+      "heading": "Subtítulos",
+      "lead": "Si los subtítulos están activados en la reunión, Zoom puede mostrarlos.",
+      "computerLabel": "En la computadora",
+      "computer": "Haga clic en **CC** (**Mostrar subtítulos**, *Show Captions*) en la barra de herramientas. Con **Ver transcripción completa** (*View Full Transcript*) puede leerlos y volver atrás.",
+      "phoneLabel": "En el teléfono o la tableta",
+      "phone": "Toque **Más** (*More*) y luego **Subtítulos** (*Captions*).",
+      "note": "Los genera un programa, no una persona, así que a veces tropiezan con los nombres y las frases de A.A.: son una ayuda, no un registro fiel."
     },
     "etiquette": {
       "heading": "Normas de cortesía en Zoom y anonimato en línea",

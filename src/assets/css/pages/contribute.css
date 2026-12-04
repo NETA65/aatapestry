@@ -1,16 +1,5 @@
 /* How to contribute (/contribute/ and /es/contribute/) — src/pages/contribute.njk. Imported by ../main.css. */
 @layer components {
-  /* ---------- What contributions pay for: the note under the hero ---------- */
-  .contribute-note {
-    display: flex; gap: 0.875rem; align-items: flex-start; max-width: 48rem;
-    padding: 1rem 1.25rem; border-radius: 0.875rem;
-    background: var(--c-service-soft); border: 1px solid color-mix(in srgb, var(--c-service) 40%, transparent);
-    font-size: clamp(1rem, 1.4vw, 1.0625rem); line-height: 1.55; color: var(--fg);
-  }
-  .contribute-note .icon { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.05rem; color: var(--c-service-text); }
-  .contribute-note strong { font-weight: 700; }
-  .contribute-ways-title { margin-top: clamp(2rem, 4.5vw, 2.75rem); }
-
   /* ---------- The ways to contribute: one card each (Venmo, PayPal), side by side from 60rem ---------- */
   .contribute-ways { display: grid; gap: clamp(1rem, 2.5vw, 1.5rem); grid-template-columns: minmax(0, 1fr); margin-top: clamp(1.25rem, 3vw, 1.75rem); }
   @media (min-width: 60rem) { .contribute-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -88,7 +77,6 @@
   /* ---------- Print: the values and the QR codes, without the buttons ---------- */
   @media print {
     .contribute-qr { display: flex; margin-top: 0.5rem; }
-    .contribute-note { border-color: #888; background: none; }
     .contribute-notes-item { box-shadow: none; break-inside: avoid; }
   }
 }

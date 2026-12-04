@@ -52,8 +52,7 @@ export default class {
     // English: the longer JSON-LD summary; Spanish: the same details as the other providers' links.
     const summary = es ? tk(c.details) : tk((copy && copy.jsonld && copy.jsonld.eventSummary) || site.description);
     // when.js keeps each time together with no-break spaces (for the web pages); a calendar entry is plain
-    // text (plain() from scripts/lib/tokens.mjs). The summary already says that Spanish and ASL
-    // interpretation will be provided and event.cost mentions it again, so there is no "Interpretation:" line.
+    // text (plain() from scripts/lib/tokens.mjs).
     // event.cost is English only (the Spanish file leaves it out; the Spanish FAQ has the cost answer).
     // Spanish writes the weekday in lower case, also after the colon ("Cuándo: sábado 12 de diciembre…").
     const description = plain([

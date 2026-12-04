@@ -49,9 +49,9 @@ At your DNS provider (where you bought the domain), add:
 | AAAA | `@` | `2606:50c0:8003::153` |
 | CNAME | `www` | `<your-user>.github.io` |
 
-**Do not skip the `www` record.** The flyer prints *www.aatapestry.org*, but the site lives on the
+**Do not skip the `www` record.** Earlier flyers print *www.aatapestry.org*, but the site lives on the
 bare domain (`src/CNAME` says `aatapestry.org`); GitHub Pages redirects `www.aatapestry.org` there only
-if the `www` CNAME exists. Without it, everyone who types the address from the flyer gets an error.
+if the `www` CNAME exists. Without it, everyone who types that address gets an error.
 
 Then **Settings → Pages → Custom domain**: type `aatapestry.org`, *Save*. The repository ships
 `src/CNAME` with the domain, so the setting survives every deploy. Wait for the DNS check (minutes to
@@ -67,8 +67,7 @@ Actions tab → **Build & Deploy** should be green. It also runs every Monday mo
 December. Two more workflows are available from the *Run workflow* button:
 
 - **Update Zoom info** — a form for a new meeting ID / passcode / link. It commits the change and
-  redeploys. Nothing to install. The official flyer is a fixed image and keeps its printed details;
-  the flyer pages then show a note that they are out of date (see [EDITING.md](EDITING.md)).
+  redeploys. Nothing to install; the flyer follows too. Copies already printed or saved keep the old details.
 - **Sync Zoom** — only useful if you want the site to *follow* the Zoom meeting automatically:
   1. <https://marketplace.zoom.us/> → Develop → Build App → **Server-to-Server OAuth**.
   2. Add scope `meeting:read:meeting` (or `meeting:read:admin`), activate the app.
@@ -110,13 +109,13 @@ See [EDITING.md](EDITING.md). Every change is a commit; every commit is a deploy
 - **Custom domain check fails** → DNS has not propagated yet, or the `www` CNAME points to the wrong
   user. `dig aatapestry.org +short` should list the four A records, and
   `dig www.aatapestry.org +short` should show `<your-user>.github.io`.
-- **www.aatapestry.org (the address on the flyer) does not open** → the `www` CNAME record is missing
+- **www.aatapestry.org does not open** → the `www` CNAME record is missing
   (step 4). Add it; GitHub then redirects it to aatapestry.org.
 - **First run failed at "Configure Pages"** → Pages was not enabled yet. Do step 2, then *Re-run all jobs*.
 - **Build fails on `npm ci`** → `package-lock.json` must be committed (it is) and Node 20+ is used
   (`.nvmrc` → 22).
-- **Poster PDF step is red** → the site still deploys (it is allowed to fail), with the previously
-  committed poster files. Check that they show the current date, time and Zoom details; if not, run
-  `npm run build && npm run pdf` locally and commit `brand/poster/`.
-- **Flyer images or downloads missing on the live site** → `brand/flyer/` was not committed.
-  `git add brand/flyer` and push.
+- **Flyer PDF step is red** → the site still deploys (it is allowed to fail), with the previously
+  committed flyer files. Check that they show the current date, time and Zoom details; if not, run
+  `npm run build && npm run pdf` locally and commit `brand/flyer/`.
+- **Flyer images or downloads missing on the live site** → the PDF step failed and `brand/flyer/` was not
+  committed. Run `npm run build && npm run pdf` locally, `git add brand/flyer` and push.

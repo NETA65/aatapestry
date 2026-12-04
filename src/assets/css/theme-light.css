@@ -4,11 +4,11 @@
    from localStorage "aat-theme" (both languages), and by app.js when the button is pressed. Then:
    · the light colour tokens apply even when the device is in dark mode (main.css: its dark-mode token
      block skips [data-theme="light"]), so every light/dark-aware component is light;
-   · the flyer's navy surfaces (.on-dark, .thread-bg: the header, the home hero, the inner-page heroes,
-     the 404 hero, the Zoom card on /join/, the footer) turn into the printable poster's light, low-ink
-     version of the brand (pages/poster.css): paper with the faint navy weave instead of the navy glows,
+   · the site's navy surfaces (.on-dark, .thread-bg: the header, the home hero, the inner-page heroes,
+     the 404 hero, the Zoom card on /join/, the footer) turn into the printable flyer's light, low-ink
+     version of the brand (pages/flyer.css): paper with the faint navy weave instead of the navy glows,
      navy text, the darker print gold, the braid's outlines in the paper colour, a white time bar.
-   The purple questions band, the poster sheet (#poster) and the official flyer image keep their look.
+   The purple questions band and the flyer itself (#flyer-sheet) keep their look.
    OFF (the default, and when nothing is stored): the site follows the device as before; only the
    button (and the room the bar makes for it, below) comes from this file.
    Screen only: on paper the print block in main.css applies as before, option on or off.
@@ -46,9 +46,9 @@
 }
 
 @media screen {
-  /* Paper, navy and the print gold, as on the poster (pages/poster.css: .poster, .poster-gold, .poster-time). */
+  /* Paper, navy and the print gold, as on the flyer (pages/flyer.css: .flyer-sheet, .flyer-gold, .flyer-time). */
   :root[data-theme="light"] {
-    --lt-paper: #fffdf8;   /* the poster's sheet: the heroes and the header */
+    --lt-paper: #fffdf8;   /* the flyer's sheet: the heroes and the header */
     --lt-navy: #1b2447;    /* titles, the script "Tapestry", the time bar's frame */
     --lt-gold: #8a5a0b;    /* small gold text on paper (5.8:1): overlines, the PT/MT/CT labels, footer headings */
     --lt-gold-line: #a06a18; /* the current page's underline (4.5:1 on paper) */
@@ -64,7 +64,7 @@
       :root[data-theme="light"] .theme-toggle { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
     }
 
-    /* ---------- Flyer surfaces: paper with the faint navy weave ---------- */
+    /* ---------- Navy surfaces: paper with the faint navy weave ---------- */
     :root[data-theme="light"] .on-dark { color: var(--fg); }
     :root[data-theme="light"] .on-dark a:not(.btn) { color: var(--link); }
     :root[data-theme="light"] .on-dark a:not(.btn):hover { color: var(--link-hover); }
@@ -102,8 +102,8 @@
     :root[data-theme="light"] .breadcrumb a:hover { color: var(--link-hover); }
 
     /* ---------- The title lockup and the braid (home) ---------- */
-    /* The poster's darker print gold (.poster-gold), without the drop shadow that lifts it off the navy;
-       "Tapestry" in navy without its shadow. (A logotype: no contrast minimum, but it reads like the poster.) */
+    /* The flyer's darker print gold (.flyer-gold), without the drop shadow that lifts it off the navy;
+       "Tapestry" in navy without its shadow. (A logotype: no contrast minimum, but it reads like the flyer.) */
     :root[data-theme="light"] .gold-text {
       background: linear-gradient(180deg, #e8b850 0%, #cf952f 40%, #a06a18 78%, #b98226 100%);
       -webkit-background-clip: text; background-clip: text; filter: none;
@@ -112,10 +112,10 @@
     :root[data-theme="light"] .lockup-tapestry { color: var(--lt-navy); text-shadow: none; }
     :root[data-theme="light"] .home-overline { color: var(--lt-navy); }
     :root[data-theme="light"] .home-subline { color: #3d4463; }
-    /* The braid's dark outlines become paper-coloured gaps, as on the poster (.poster-braid). */
+    /* The braid's dark outlines become paper-coloured gaps, as on the flyer (.flyer-braid). */
     :root[data-theme="light"] .on-dark .braid path[stroke="#070A14"] { stroke: var(--lt-paper); stroke-opacity: 1; }
 
-    /* ---------- The time bar: white, framed in navy, like the poster's (.poster-time) ---------- */
+    /* ---------- The time bar: white, framed in navy, like the flyer's (.flyer-time) ---------- */
     :root[data-theme="light"] .when-bar { background: #fff; border-color: var(--lt-navy); box-shadow: 0 1px 2px rgb(16 22 43 / 0.06); color: var(--fg); }
     :root[data-theme="light"] .when-bar-zones { border-color: var(--line); }
     :root[data-theme="light"] .when-bar-zone { border-top-color: var(--line); color: var(--lt-navy); }
@@ -147,7 +147,7 @@
     :root[data-theme="light"] .footer-heading { color: var(--lt-gold); }
     :root[data-theme="light"] .footer-legal { border-top-color: var(--line-strong); color: var(--muted); }
 
-    /* ---------- The Zoom card on /join/ (pages/join.css): like the poster's white Zoom box ---------- */
+    /* ---------- The Zoom card on /join/ (pages/join.css): like the flyer's white Zoom box ---------- */
     :root[data-theme="light"] .join-zoom { border-color: #d9cdb4; box-shadow: var(--shadow-card); }
     :root[data-theme="light"] .join-zoom-when { color: #3d4463; }
     :root[data-theme="light"] .join-zoom-sep { color: var(--color-gold-600); }

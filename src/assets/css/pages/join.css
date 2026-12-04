@@ -1,6 +1,6 @@
 /* How to join (/join/ and /es/join/) — src/pages/join.njk. Imported by ../main.css. */
 @layer components {
-  /* ---------- The Zoom card: a dark, flyer-style panel (like the flyer's Zoom box) ---------- */
+  /* ---------- The Zoom card: a dark panel ---------- */
   /* No top margin: the space under a notice is the notice's own (noticeClass in join.njk), so with no
      notice the card starts where every page's content does. */
   .join-zoom {
@@ -106,7 +106,7 @@
   .join-tip .icon { margin-top: 0.1rem; color: var(--c-service-text); }
   .join-tip strong { font-weight: 600; }
   /* Links inside the page's sentences are underlined, as in .prose: not told apart by colour alone (WCAG 1.4.1) */
-  :is(.join-tip, .join-step-body, .join-how dd, .join-interp-note, .join-a11y-text p) a { text-decoration: underline; }
+  :is(.join-tip, .join-step-body, .join-how dd, .join-captions-note, .join-a11y-text p) a { text-decoration: underline; }
 
   /* Phones (below 40rem): a small number badge beside the heading, and the text under both across the full
      card width (a big badge would leave the text a narrow column beside an empty strip). The wrapper div has no
@@ -145,31 +145,18 @@
     .join-step-body { margin-top: 0.375rem; }
   }
 
-  /* ---------- Spanish & ASL interpretation, captions ---------- */
-  .join-interp { display: grid; gap: clamp(1rem, 2.5vw, 1.5rem); grid-template-columns: 1fr; }
-  .join-interp > * { min-width: 0; }
-  @media (min-width: 48rem) { .join-interp { grid-template-columns: 1fr 1fr; } }
-  /* Two columns: an odd last card (captions) takes the full row, its computer/phone how-tos side by side */
-  @media (min-width: 48rem) and (max-width: 67.99rem) {
-    .join-interp-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .join-interp-card:last-child:nth-child(odd) .join-how { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
-    .join-interp-card:last-child:nth-child(odd) .join-how-row + .join-how-row { margin-top: 0; border-top: 0; }
-  }
-  @media (min-width: 68rem) { .join-interp { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .join-interp-card { display: flex; flex-direction: column; gap: 1rem; border-top: 4px solid var(--legacy); --tint: var(--legacy-soft); --tint-fg: var(--legacy-text); }
-  .join-interp-head { display: flex; align-items: center; gap: 0.875rem; }
-  .join-interp-alt { margin-top: 0.125rem; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 0.9375rem; color: var(--legacy-text); }
-  .join-interp-summary { color: var(--muted); }
-  .join-how { display: grid; border-top: 1px solid var(--line); }
-  .join-how-row { padding-top: 0.875rem; }
-  .join-how-row + .join-how-row { margin-top: 0.875rem; border-top: 1px solid var(--line); }
+  /* ---------- Captions: one card, the computer and phone how-tos side by side from 48rem ---------- */
+  .join-captions { display: grid; gap: 1.125rem; border-top: 4px solid var(--legacy); }
+  .join-how { display: grid; gap: 1rem 2rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 48rem) { .join-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .join-how-row { min-width: 0; }
   .join-how dt {
     display: flex; align-items: center; gap: 0.4rem;
     font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--legacy-text);
   }
   .join-how dd { margin-top: 0.375rem; font-size: 0.9875rem; line-height: 1.55; color: var(--fg); }
-  .join-how dd strong, .join-interp-note strong { font-weight: 600; }
-  .join-interp-note {
+  .join-how dd strong, .join-captions-note strong { font-weight: 600; }
+  .join-captions-note {
     padding: 0.75rem 0.875rem; border-radius: 0.625rem;
     background: var(--legacy-soft); font-size: 0.9375rem; line-height: 1.5; color: var(--fg);
   }
@@ -228,13 +215,6 @@
     .join-zoom-mark { background: none; color: #000; box-shadow: none; border: 1.5px solid #000; }
     .join-qr { display: flex; border-left-color: #888; }
     .join-split-intro { position: static; }
-    /* On paper an interpretation card may break between its how-to rows (each row stays whole) instead of
-       moving whole to the next sheet and leaving most of a sheet blank. !important: main.css's print rule
-       .card { break-inside: avoid } is unlayered, so it beats any normal declaration in this layer. Block
-       layout (not flex), so a sheet never ends with an empty card top. */
-    .join-interp-card { display: block; break-inside: auto !important; }
-    .join-interp-card > * + * { margin-top: 1rem; } /* the screen layout's flex gap */
-    .join-interp-head, .join-interp-summary { break-after: avoid; }
-    .join-how-row, .join-interp-note, .join-a11y { break-inside: avoid; }
+    .join-how-row, .join-captions-note, .join-a11y { break-inside: avoid; }
   }
 }
